@@ -1,0 +1,125 @@
+\section{Prune--Restore and Exact Reachability}\label{sec:reach}
+The local task derived in \cref{sec:model} is now available as an actual complete-update program. We return to the chosen predecessor and verify the global restoration argument.
+
+\subsection{Choosing a smaller legal predecessor}
+The reduction is a backward step used to identify and certify $T^-$. Its deletion behavior is an ordinary CLRS deletion, but this deletion is not appended to the forward construction. A red leaf gives the simplest case.
+
+\begin{lemma}[Red-leaf prune and restore]\label{lem:redleaf}
+If a globally legal tree $T$ has a red leaf of key $\lambda\in\mathbb Q$, deleting it gives a legal tree $T^-$ with $|T^-|=|T|-1$. Inserting $\lambda$ into $T^-$ restores $T$ exactly, with one insertion and no auxiliary nodes.
+\end{lemma}
+\begin{proof}
+The red leaf contributes no black unit and has a black parent. Removal replaces it by $\NIL$ without fixup and changes no other node. Insertion searches to the same empty position, places a red leaf, and stops at its black parent. All other constructors remain literal.
+\end{proof}
+
+When there is no red leaf, deleting a black leaf can change colors all the way up its ancestor path. We choose a region with perfect all-black descendants so that every sibling encountered has two black children: deletion then uses only the deficit-propagation case and preserves the child links. This also produces the paired red child roots required by Recolor during restoration. The next definition states the two allowed ways for the deficit to stop, at a red top under a black parent or at the global root.
+
+\begin{definition}[Complex prune configuration]\label{def:prune}
+Let $T$ be a globally legal whole tree and let $s\in\mathbb N$ with $s\ge1$. A complex configuration consists of a selected context $C$, a key $q\in\mathbb Q$, and specified trees $E_L,E_R\in\E_s$, in one of two forms: $T=C[\R{q}{E_L}{E_R}]$ with a black external parent at the selected position, or $C$ is the global-root context and $T=\B{q}{E_L}{E_R}$. The selected leaf occurrence is the leftmost nonempty leaf of $E_L$; write $\lambda\in\mathbb Q$ for its key.
+\end{definition}
+Its local node count is $2^{s+1}-1$. The restriction $s\ge1$ excludes the separate red-leaf or singleton cases.
+
+\begin{lemma}[Coverage of the reduction cases]\label{lem:coverage}
+Every globally legal finite tree is empty, a singleton, has a red leaf, or admits a complex configuration as in \cref{def:prune}.
+\end{lemma}
+\begin{proof}
+If a tree has a red leaf, use that case. Otherwise, if it has any red node, choose one of greatest depth. It cannot be the black global root, and its parent is black. All its proper descendants are black, since a deeper red descendant would contradict its choice. Its two children are therefore perfect all-black trees by \cref{lem:eu}, with equal black-height $s\in\mathbb N$. The absence of a red leaf forces $s\ge1$. This is the red-top complex case. If there is no red node, the whole tree belongs to $\E_H$ for its black-height $H\in\mathbb N$, by \cref{lem:eu}. For $H=0,1$ it is empty or a singleton. For $H\ge2$, take the root and its two concrete child trees $E_L,E_R\in\E_{H-1}$, with $s=H-1\ge1$.
+\end{proof}
+
+\subsection{Repairing the colors from the bottom upward}
+The restoration is designed to repair a growing region while carrying its remaining root-color discrepancy upward. Reinserting the pruned key restores the missing leaf as red. At each subsequent stage the repaired left subtree is correct below its red root, and deletion has made its right sibling red as well. Recolor blackens those two roots and makes their parent red, leaving the literal descendant subtrees unchanged. Thus the two children regain their target colors, while the only discrepancy within the repaired region moves to its top. A still-black parent above that region prevents the completed batch from changing the external context. At the selected top, the nonroot or global-root variant gives the exact prescribed root color.
+
+For the smallest case $s=1$, fix rational keys $\lambda<q<t$ and a globally legal located tree
+$T=C[\R{q}{\B{\lambda}{\NIL}{\NIL}}{\B{t}{\NIL}{\NIL}}]$
+whose selected position has a black external parent, with all three keys in $J_C$. The successive local subtrees are
+\[
+\begin{aligned}
+\text{target:}\quad&\R{q}{\B{\lambda}{\NIL}{\NIL}}{\B{t}{\NIL}{\NIL}},\\
+\text{after pruning:}\quad&\B{q}{\NIL}{\R{t}{\NIL}{\NIL}},\\
+\text{after reinsertion:}\quad&\B{q}{\R{\lambda}{\NIL}{\NIL}}{\R{t}{\NIL}{\NIL}}.
+\end{aligned}
+\]
+One completed Recolor batch of parameter zero returns the last row to the first, preserving the context. If the original three-node tree is instead globally rooted and all black, pruning and reinsertion give the same last two rows; the root variant of Recolor returns all three nodes to black. The following proof verifies this mechanism for every $s\ge1$.
+
+\begin{lemma}[Complex prune--restore]\label{lem:prunerestore}
+Fix either configuration from \cref{def:prune}, including its whole tree $T$, selected context $C$, child height $s\in\mathbb N$ with $s\ge1$, and selected leaf key $\lambda$. CLRS deletion of $\lambda$ gives a globally legal $T^-$ of size $|T|-1$ without rotations. There is a complete-update program $\rho:T^-\longrightarrow T$ consisting of insertion of $\lambda$, followed by $s$ completed Recolor batches, with respective parameters
+\begin{equation}\label{eq:restore-scales}
+0,1,\ldots,s-1.
+\end{equation}
+It restores every target key, color, and child relation, and every batch is cleaned up before the next begins. Its effects at endpoints remain in the original complex configuration.
+\end{lemma}
+\begin{proof}
+Let $q_0=q,q_1,\ldots,q_s=\lambda$ be the rational keys of the nodes on the original selected leftmost path, in order from top to bottom. For each integer $i$ with $0\le i<s$, let $S_i$ be the original right subtree of the node with key $q_i$. Write $t_i\in\mathbb Q$ for its root key and $Y_{i,L},Y_{i,R}$ for its two particular child trees. Then
+\begin{equation}\label{eq:sibling}
+S_i=\B{t_i}{Y_{i,L}}{Y_{i,R}},\qquad Y_{i,L},Y_{i,R}\in\E_{s-i-1}.
+\end{equation}
+The nodes $q_1,\ldots,q_s$ and all nodes in the $S_i$ are black. Only $q_0$ may initially be red, in the red-top case.
+
+Deletion removes the black leaf $q_s$ and leaves a black deficit at its former $\NIL$ position. At level $q_{s-1}$ its sibling $t_{s-1}$ is a black leaf with black $\NIL$ children. The two-black-children case makes $t_{s-1}$ red and moves the deficit to $q_{s-1}$. At each successive level the sibling has the form \cref{eq:sibling}, with two black-rooted children. Thus the same case applies, making $t_i$ red and moving the deficit to $q_i$, for $i=s-1,\ldots,0$. No rotation is used.
+
+In the red-top case, reaching red $q_0$ causes it to become black and absorbs the deficit. The local black-height equals its original value $s$: its new black root offsets the one lost unit in each child. The external black parent and context are unchanged. In the all-black-root case, the deficit reaches the global black root and is discarded. That root stays black and the whole-tree black-height becomes $s$. The result $T^-$ is legal in both cases. Its literal structure is the original structure with the leaf removed, all $q_0,\ldots,q_{s-1}$ black, and all $t_0,\ldots,t_{s-1}$ red; their descendants away from the path have their original colors and structure.
+
+Insert $\lambda$ into this predecessor. All ancestor comparisons are unchanged, so it reaches the old empty position and becomes a red leaf under black $q_{s-1}$. There is no insertion rotation or further recoloring. Its sibling $t_{s-1}$ is also a red leaf. The bottom configuration therefore has the form required for Recolor with parameter zero. We process $q_{s-1},\ldots,q_1$ when present, and then $q_0$ with the appropriate top variant. In particular, when $s=1$ this last step is the only Recolor batch.
+
+The bottom-up invariant is as follows. Fix the stage index $i\in\{0,\ldots,s-1\}$. Just before processing $q_i$, the left child at $q_{i+1}$ has been restored internally, with a red root and two particular child trees, denoted $X_1,X_2\in\E_{s-i-1}$. The right sibling root $t_i$ is still red, with its two unchanged child trees $X_3=Y_{i,L}$ and $X_4=Y_{i,R}$, also in $\E_{s-i-1}$. These four concrete trees are named separately for the current stage $i$. The node $q_i$ is still black. Hence the configuration is exactly
+\begin{equation}\label{eq:restore-stage}
+\B{q_i}{\R{q_{i+1}}{X_1}{X_2}}
+ {\R{t_i}{X_3}{X_4}}.
+\end{equation}
+For $i=s-1$, interpret $q_{i+1}=\lambda$ and the four subtrees as $\NIL$. At $i>0$, the parent $q_{i-1}$ has not yet been processed and is black, so Recolor applies. Its parameter is $s-i-1$. It blackens the two child roots, restoring their original colors, and makes $q_i$ red. The four subtrees remain literal. The batch is completed before moving to $q_{i-1}$.
+
+Finally process $q_0$. In the red-top case its original external parent is black, and Recolor returns $q_0$ to red, yielding the exact original $\R{q}{E_L}{E_R}$. In the all-black-root case use the root version: it restores the two children to black and keeps $q_0$ black, yielding the exact original $\B{q}{E_L}{E_R}$. Reading the parameters from bottom to top gives \cref{eq:restore-scales}. This proves every asserted boundary condition, exact endpoint, and cleanup property.
+\end{proof}
+
+\input{restore-example}
+
+\subsection{The strong induction}
+The recursion is now on the whole predecessor tree $T^-$, including its changed path colors and unchanged external context. This choice makes the endpoint supplied by induction exactly the starting point needed by the restoration program.
+
+\begin{theorem}[Exact reachability]\label{thm:exact}
+Let $T$ be any finite globally legal red--black search tree on distinct rational keys. There is a finite complete-update program $\sigma$ with a run $\sigma:\NIL\longrightarrow T$ using standard CLRS insertion and deletion. Each complete-operation endpoint is globally legal. The endpoint is literally $T$, including every key, color, left subtree, and right subtree. Every node designated temporary in the construction is deleted before the endpoint.
+\end{theorem}
+\begin{proof}
+Use strong induction on $n=|T|$. For $n=0$, take the empty program. For $n=1$, legality requires a single black root; insertion of its key into $\NIL$ creates a red leaf and final root blackening gives exactly that root.
+
+Let $n\ge2$ and assume the assertion for every legal tree with fewer than $n$ nodes. By \cref{lem:coverage}, choose a red leaf or a complex configuration. In the first case, \cref{lem:redleaf} gives a legal $T^-$ of size $n-1$ and its one-insertion restoration $\rho$. In the second case, \cref{lem:prunerestore} gives a legal $T^-$ of size $n-1$ and its finite restoration $\rho$. Apply the induction hypothesis to this exact predecessor, obtaining $\sigma^-:\NIL\longrightarrow T^-$. Append the stated restoration, obtaining $\sigma^-\rho:\NIL\longrightarrow T$.
+
+The predecessor and restoration share the same literal tree $T^-$; they are not independent existences of possibly different shapes. Each restoration consists only of the permitted complete updates, whose endpoints are legal by the preceding lemmas. All earlier temporary nodes are already absent at the end of $\sigma^-$. Each new Recolor batch is cleaned up before the next one, and \cref{lem:prunerestore} restores all original target fields. Thus the appended endpoint is precisely $T$ and contains no temporary nodes. The decrease by one closes the strong induction.
+\end{proof}
+
+For a finite globally legal input tree $T$, $\Build(T)$ denotes the annotated construction record $\mathcal W=(\sigma,(T_i)_{i=0}^L,\eta)$ returned by the partial recursive generator with all recursive choices fixed, with $T_0=\NIL$ and $T_L=T$. Its result type is the annotated-run type introduced in \cref{sec:model}, rather than the tree type: it contains the selected operation program, its actual run, and its batch/event annotation. Write $\Build_{\mathrm{prog}}(T)$ for the program component of this result. \Cref{alg:build} displays that component; the accompanying run and annotation are formed by the same recursive choices and concatenations in the proof above.
+
+\begin{algorithm}[H]
+\caption{Constructing the selected witnessing program}\label{alg:build}
+\begin{algorithmic}[1]
+\Function{$\Build_{\mathrm{prog}}$}{$T$}
+\If{$T=\NIL$}\State \Return the empty program\EndIf
+\If{$|T|=1$}\State \Return $\Ins(\text{root key of }T)$\EndIf
+\If{$T$ has a red leaf with key $\lambda$}
+  \State Form $T^-$ by removing that leaf
+  \State \Return $\Build_{\mathrm{prog}}(T^-)\,\Ins(\lambda)$
+\EndIf
+\If{$T$ has a red node}
+  \State Choose a deepest red node with key $q$ and child trees $E_L,E_R\in\E_s$, $s\in\mathbb N$, $s\ge1$
+\Else
+  \State Choose the global root key $q$ and $s\in\mathbb N$, $s\ge1$, with $T\in\E_{s+1}$
+  \State Let $E_L,E_R\in\E_s$ be its concrete child trees
+\EndIf
+\State $\lambda\gets$ the key of the leftmost leaf of $E_L$
+\State Let $q_0=q,q_1,\ldots,q_s=\lambda$ be the keys on the original selected leftmost path
+\State Form the exact predecessor $T^-$ described in \cref{lem:prunerestore}
+\State $\rho\gets\Ins(\lambda)$
+\For{$j\in\{0,1,\ldots,s-1\}$ in increasing order}
+  \State \parbox[t]{\dimexpr\linewidth-\algorithmicindent-\algorithmicindent\relax}{Append a completed Recolor batch at the current occurrence with key $q_{s-1-j}$, with parameter $h=j$}
+  \State \parbox[t]{\dimexpr\linewidth-\algorithmicindent-\algorithmicindent\relax}{Use fresh rational keys and the root variant exactly when this occurrence is the global root}
+\EndFor
+\State \Return $\Build_{\mathrm{prog}}(T^-)\rho$
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+Forming $T^-$ is part of choosing and certifying the predecessor. The deletion $T\to T^-$ is not an additional operation in the returned forward program, so it is not counted as a deletion in the subsequent quantitative formulas. For the restoration component $\rho$, the current tree and selected occurrence refer to its accompanying run starting at $T^-$. Fresh supplies are chosen against that current whole tree at the time each batch starts.
+
+\input{program-build-reading}
+
+\begin{remark}[Auxiliary values and lifetimes]\label{rem:lifetimes}
+An auxiliary creation is an insertion event belonging to a Recolor batch, not the first use of a particular rational value. A value removed at an earlier batch may be used again, and may later be the key of a permanent node. Its earlier temporary node has already been removed. The exact endpoint has key set $\keys(T)$ and no extra nodes; the formal result does not impose a policy forbidding all auxiliary values from the final target key set.
+\end{remark}

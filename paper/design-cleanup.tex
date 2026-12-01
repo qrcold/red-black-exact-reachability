@@ -1,0 +1,113 @@
+\subsection{Testing the cleanup interface}\label{des:cleanup}
+The proposed insertion interface leaves the original all-black tree as a left child of a red temporary separator. Before choosing a particular insertion preparation, we test whether that interface can be cleaned up. The calculations below explain the role of the residual configuration later recorded in \cref{eq:f}.
+
+\paragraph{The candidate input and the deletion order.}\label{des:cleanup-input}
+Fix $h\in\mathbb N$ and a specified, search-ordered, perfect all-black tree $E$ with $h$ nonempty levels, hence $\bh(E)=h$. Let $z\in\mathbb Q$ and let $V$ be a finite locally valid tree with $\bh(V)=h$. We require an actually located, globally legal whole tree
+\[
+W=C[\R{z}{E}{V}],\qquad \keys(E)<z<\keys(V),
+\]
+whose selected position has a black external parent. The required endpoint is $C[E]$, with this same original context and the literal original core. Fix a local origin marking $\chi$ inherited from the run: it protects the recorded occurrences of $E$ relative to this cleanup and designates $z$ and every occurrence in $V$ temporary. Local protection does not change any designation inherited from an outer construction. The global legality assumption also forces the roots of $E$ and $V$ to be black, with $\NIL$ allowed. In particular the displayed red separator is not a global root. These conditions, rather than the internal shape of $V$, are the proposed cleanup contract.
+
+We delete the keys of $V$ in decreasing order and then delete $z$. While a key of $V$ remains, the next key is maximal in the selected subtree: every core key is below $z$, and every key of $V$ is above it. The removed node therefore has no right child. This avoids the two-child successor branch, which could otherwise move a key through the layout we are trying to preserve. It does not make fixup irrelevant: a deficit produced on the right may still reach $z$ and change core colors.
+
+\paragraph{Which information should survive internal deletion?}\label{des:cleanup-general-right}
+There is no reason to require the right region to keep one prescribed shape. For rational keys $t<u$, for example,
+\[
+\B{t}{\NIL}{\R{u}{\NIL}{\NIL}},\qquad t<u,
+\]
+is locally valid with black-height one. Deleting its red leaf gives $\B{t}{\NIL}{\NIL}$, with the same black-height and a different shape. Internal fixup may also rotate the right region and change its root. An insertion construction that produces a special right-region shape would therefore not, by itself, justify requiring that shape at every later deletion endpoint.
+
+The useful invariant distinguishes fixed data from data allowed to change. Before a genuine deletion crossing at $z$, the external context, the key and color of $z$, its left-child link, and every field of the original core remain fixed. The right region may rotate and recolor internally, and $z$'s right-child link may change when its root changes. Thus we do not claim that all child links of $z$ remain fixed. The side that will determine the crossing branch is the rigid core on the left, rather than the unrestricted region on the right.
+
+\paragraph{Why the first crossing must occur.}\label{des:cleanup-first-forcing}
+Assume $h\ge1$ and decompose the specified core as
+\[
+E=\B{c}{E_L}{E_R},
+\]
+where $E_L,E_R$ are the original perfect all-black trees of height $h-1$. Here a \emph{deletion crossing at $z$} means that a black fixup focus, possibly $\NIL$, carries a genuine extra black unit at the right child of $z$ and is about to use $z$ as parent in a sibling case. Merely blackening a red replacement at that position is not such a crossing. For a transient state we write $x^+$ to indicate the ordinary subtree $x$ together with this fixup information; the superscript is not a new node color or an additional kind of tree value.
+
+Until the first crossing, locality preserves the left core and the stated fields outside the right region. After every complete deletion without a crossing, the whole tree is legal. Its unchanged left child has black-height $h$, so legality forces the current right child to have black-height $h$ as well. Both facts are needed: legality alone would not imply that the black-height was unchanged. If no crossing occurred, repeated deletions would empty the finite right region, without inserting anything, while every completed endpoint still required its black-height to be the positive number $h$. Since $\bh(\NIL)=0$, this is impossible. The crossing occurs before the right region is emptied, or during the deletion that empties it.
+
+\paragraph{The first crossing determines a new residual problem.}\label{des:cleanup-first-state}
+At that crossing the transient pattern is
+\[
+\R{z}{\B{c}{E_L}{E_R}}{x^+}.
+\]
+The ordinary black-height of $x$ is $h-1$; its extra unit accounts for the missing black unit. The left sibling $c$ is black and has two black-rooted children. The two-black-children case therefore reddens $c$ and moves the deficit to $z$. Since $z$ is red, final blackening absorbs the deficit there without a rotation. The \emph{completed deletion endpoint} is
+\[
+\B{z}{\R{c}{E_L}{E_R}}{V_1},\qquad \bh(V_1)=h-1.
+\]
+This pattern is not an arbitrary guess for an induction invariant: it is the actual residual state computed from the first crossing. It explains why cleanup must remember the original black tree $E$ even while its root occurrence $c$ is temporarily red. Removing the remaining temporary keys must also restore $c$'s color and position.
+
+\paragraph{Why not delete the separator immediately?}\label{des:cleanup-separator}
+For $h\ge2$, the right region $V_1$ has positive black-height and is nonempty. The separator $z$ then has two nonempty children. Deleting it is legal. It does not simply promote its left child $c$: standard two-child deletion uses a successor, and the temporary right region still has to be removed. We instead retain the maximum-deletion route and ask what its next genuine crossing does. The case $h=1$, where the remaining right black-height is zero, will terminate separately.
+
+\paragraph{A red sibling restores one original ancestor.}\label{des:cleanup-recursive-crossing}
+Rebind the current data as follows. Let $k\in\mathbb N$ with $k\ge1$, let the recorded original core be $E=\B{c}{L}{R}$ with $L,R$ perfect all-black trees of height $k-1$, and suppose the current globally legal tree is
+\[
+D\!\left[\B{z}{\R{c}{L}{R}}{V}\right],
+\qquad \bh(V)=k-1,\qquad \keys(E)<z<\keys(V).
+\]
+The context $D$ is the actual current context and has a black external parent at its hole. Its inherited local marking protects the recorded core occurrences and marks $z,V$ temporary. Because $z$ is now black, $V$ may have a red root. These are new bindings of the current core, right region, context, and marking, rather than an assumption that all their initial values stayed unchanged.
+
+For $k\ge2$, the right black-height $k-1$ is positive. Before another crossing, the same fixed-left-side and complete-endpoint argument keeps that black-height constant. Finiteness therefore forces another crossing. Its left sibling is now the red node $c$. The red-sibling case blackens $c$, reddens $z$, and right-rotates at $z$, giving the \emph{transient} pattern
+\[
+\B{c}{L}{\R{z}{R}{x^+}}.
+\]
+The extra black unit is still present; this is not the completed deletion endpoint. The rotation has nevertheless made the desired structural progress: it places the original core root $c$ back above its original left child $L$, while moving the temporary separator into the original right-child region.
+
+\paragraph{The second fixup closes the smaller problem.}\label{des:cleanup-second-fixup}
+Write the original right child as $R=\B{d}{L_R}{R_R}$. Since $k\ge2$, this is nonempty and $L_R,R_R$ are perfect all-black trees of height $k-2$. After the rotation, the new sibling of the deficient focus is this black node $d$, with two black-rooted children. Thus the next case reddens $d$ and passes the deficit to the now-red $z$; blackening $z$ stops fixup. The completed local tree is
+\[
+\B{c}{L}{\B{z}{\R{d}{L_R}{R_R}}{V'}},
+\qquad \bh(V')=k-2.
+\]
+Its right child has exactly the preceding residual pattern at parameter $k-1$. The separator is the same key $z$, but the recorded core is now the original tree $R=\B{d}{L_R}{R_R}$, not $E$. The new locating context, for a replacement tree value $S$, is
+\[
+D'[S]=D[\B{c}{L}{S}].
+\]
+The current whole tree is $D'[\B{z}{\R{d}{L_R}{R_R}}{V'}]$, its external parent at the new hole is the restored black node $c$, and its local marking is inherited and restricted to this current input. It protects the occurrences recorded in $R$ and marks the remaining separator and right region temporary. The key order $\keys(R)<z<\keys(V')$ is inherited. This rebinding supplies every input needed for the smaller cleanup; it is not an assertion that the old right region retained its shape.
+
+The mechanism now has a decreasing parameter. One original ancestor has been restored to its exact black position, its left subtree is literal, and the remaining work lies inside its right child. At each crossing the relevant sibling is fixed independently of the right region: first the black core root, then the red core root, and after rotation the black root of the original right child. This is why internal changes in $V$ do not make the boundary cases arbitrary. No genuine deficit needs to use the parent of the current residual root, so the already restored ancestor can remain outside the next cleanup.
+
+\paragraph{The two terminating cases.}\label{des:cleanup-bases}
+At $k=1$, $L=R=\NIL$ and the locally valid right region has black-height zero. It is therefore empty or one red leaf. Delete that leaf first if it is present. The remaining tree is
+\[
+\B{z}{\R{c}{\NIL}{\NIL}}{\NIL}.
+\]
+Deleting $z$ replaces it by its sole red child $c$ and blackens that child, recovering the original black singleton exactly. There is no further positive-height forcing argument at this stage. For the original input with $h=0$, legality under red $z$ forces both $E$ and $V$ to be empty, so deleting the red leaf $z$ already completes cleanup.
+
+The calculation has therefore tested a sufficiently broad interface: the right region needs matching black-height, suitable order, local validity, the temporary designation, and a globally legal located input with a black external parent. It need not maintain an insertion-specific shape. The later formal auxiliary-deletion lemma verifies this contract with its exact deletion count; its residual notation in \cref{eq:f} records the pattern calculated above. We have not yet specified how insertions produce the entry interface.
+
+\paragraph{A complete height-two cleanup.}\label{des:cleanup-h2}
+For this example only and $j\in\mathbb Q$, write $\mathsf B_j=\B{j}{\NIL}{\NIL}$ and $\mathsf R_j=\R{j}{\NIL}{\NIL}$ for leaves. Take
+\[
+E=\B{2}{\mathsf B_1}{\mathsf B_3},\qquad
+S_0=\R{4}{E}{\B{6}{\mathsf B_5}{\mathsf B_7}}.
+\]
+The core occurrences have keys $1,2,3$, and the temporary occurrences have keys $4,5,6,7$. This is a nonroot local example. A concrete legal embedding is
+\[
+W_0=C[S_0],\qquad
+C[S]=\B{0}{\B{-2}{\mathsf B_{-3}}{\mathsf B_{-1}}}{S}.
+\]
+The external parent $0$ is black, both of its child subtrees have black-height two, and all comparisons are strict. In this fixed context the four complete deletion endpoints are
+\[
+\begin{aligned}
+\Del(7):\quad&\B{4}{\R{2}{\mathsf B_1}{\mathsf B_3}}
+                         {\B{6}{\mathsf R_5}{\NIL}},\\
+\Del(6):\quad&\B{4}{\R{2}{\mathsf B_1}{\mathsf B_3}}{\mathsf B_5},\\
+\Del(5):\quad&\B{2}{\mathsf B_1}{\B{4}{\mathsf R_3}{\NIL}},\\
+\Del(4):\quad&\B{2}{\mathsf B_1}{\mathsf B_3}=E.
+\end{aligned}
+\]
+Deleting $7$ first reddens $5$ at parent $6$, then brings a deficit to $4$; the first crossing reddens $2$ and blackens $4$. Deleting $6$ replaces its single red child $5$ and blackens that child. Although the right-region root changes, this deletion performs no sibling case at $4$ and is not a crossing there.
+
+\paragraph{The rotation inside the third deletion.}\label{des:cleanup-h2-transient}
+During deletion of $5$, the right-child deficit at $4$ meets the red sibling $2$. The red-sibling case produces the transient pattern
+\[
+\B{2}{\mathsf B_1}{\R{4}{\mathsf B_3}{\NIL^+}}.
+\]
+The new sibling $3$ is black with two black children. Reddening $3$ and blackening $4$ gives the third completed endpoint displayed above. The original root $2$ is now restored, and the remaining right child is precisely the height-one residual problem. Finally deleting $4$ promotes and blackens $3$. The separator has moved down through the original right-child region while the original ancestors return, one by one, to their black positions.
+
+\input{cleanup-structure-figure}
+\FloatBarrier

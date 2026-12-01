@@ -1,0 +1,47 @@
+{
+  "version": "0.1.0",
+  "release_tag": "v0.1.0",
+  "prepared_date": "2026-12-01",
+  "manuscript": {
+    "date": "2026-10-31",
+    "author": "Yifei He",
+    "pages": 48,
+    "pdf": {
+      "path": "paper/main.pdf",
+      "sha256": "113c282e6746994d22d14c2e629e10ac5488facc68923a5141a968c695d8b12b"
+    },
+    "source_manifest": "code/provenance/paper-reference.json"
+  },
+  "lean": {
+    "source_commit": "1ac15ae14c16c89a4056dda54af9564b921ea0d2",
+    "source_tree": "757479203160d99a89da6e1777366d4bba927c07",
+    "toolchain": "leanprover/lean4:v4.34.0",
+    "lake_package_version": "0.1.0",
+    "git_blobs_included": 32,
+    "git_blob_bytes_exact": true,
+    "snapshot_manifest": "code/provenance/snapshot-files.json"
+  },
+  "witness": {
+    "entrypoint": "code/independent_clrs_check.py",
+    "modes": [
+      "witness",
+      "audit"
+    ]
+  },
+  "arxiv_id": null,
+  "software_version_doi": "10.5281/zenodo.24706935",
+  "derived_from_candidate": {
+    "id": "v0.1.0-rc1",
+    "zip_sha256": "484a994cdd3ba7657b621276971a6e93b200dbe790977a54d2619fe0653e2381"
+  },
+  "rights": {
+    "software": {
+      "license": "Apache-2.0",
+      "scope": "LICENSING.md"
+    },
+    "manuscript": {
+      "terms": "Copyright reserved",
+      "notice": "paper/COPYRIGHT.md"
+    }
+  }
+}

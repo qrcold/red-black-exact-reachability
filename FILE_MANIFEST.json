@@ -1,0 +1,522 @@
+{
+  "version": "0.1.0",
+  "package": "complete GitHub release",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 74,
+      "sha256": "c40b046b9f8d4793bbef5196ed6a0b6edf14aa2e0e0c85b2368b7d9e20fca67b",
+      "scope": "Release documentation or metadata"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 221,
+      "sha256": "cebf8c11abfb5651ce44e819cf02327b6299c7faa4e8b080b30a0d3bc3d529dd",
+      "scope": "Release documentation or metadata"
+    },
+    {
+      "path": "CITATION.cff",
+      "bytes": 617,
+      "sha256": "c99e07a827b6d792a050a1a7f1039b7dfbf04bc7b042779b547d50872b2652ab",
+      "scope": "Release documentation or metadata"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 11523,
+      "sha256": "423d53735cd89424c4e9db0ba6ad8cb59a6a883d3bf923cd6f77dd4829198012",
+      "scope": "Release documentation or metadata"
+    },
+    {
+      "path": "LICENSING.md",
+      "bytes": 828,
+      "sha256": "01ddd1b4d5636ae5f02b85bc67acc8e67dd7303f727ff100597a9231a5a47cd3",
+      "scope": "Release documentation or metadata"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3150,
+      "sha256": "3c331c9c78baabd698b0e4cfaeeabf5fd9602ad2eb4a17286f5eca46aa85741a",
+      "scope": "Release documentation or metadata"
+    },
+    {
+      "path": "RELEASE_NOTES.md",
+      "bytes": 1551,
+      "sha256": "0abb4b79b17fd9d34906231e73d61468b03430bca848991e22871a654ac99a45",
+      "scope": "Release documentation or metadata"
+    },
+    {
+      "path": "THIRD_PARTY.md",
+      "bytes": 652,
+      "sha256": "8d2c3ba9113f7810f6973d99d8c667df3dc119c65d11e9def51769e120d789fc",
+      "scope": "Release documentation or metadata"
+    },
+    {
+      "path": "VERSION.json",
+      "bytes": 1274,
+      "sha256": "b12ba2d1b8f52614858d743b464873eb0d66765935b88f98bc656f63f900c463",
+      "scope": "Release documentation or metadata"
+    },
+    {
+      "path": "code/Audit.lean",
+      "bytes": 12107,
+      "sha256": "719ebd7926d964b3ababd4b7ed47b212581ea48f27c1329c2fa35c5e25a0ec81",
+      "scope": "Apache-2.0"
+    },
+    {
+      "path": "code/CORE_CORRESPONDENCE.md",
+      "bytes": 9424,
+      "sha256": "a472ee10a425627aaac32644d3ccf094e04281504fa86b62a57d76611efe08f5",
+      "scope": "Release documentation or metadata"
+    },
+    {
+      "path": "code/PROVENANCE.md",
+      "bytes": 1555,
+      "sha256": "3db21d6beb0e43f1a05797fbf98fca2c683f66f4603f37ed2dd93536de1e54c7",
+      "scope": "Release documentation or metadata"
+    },
+    {
+      "path": "code/REPRODUCIBILITY.md",
+      "bytes": 1680,
+      "sha256": "494b8e4840c7010b88ebcde69ba2e72d07800e8d25bdf64f977cba829bc98911",
+      "scope": "Release documentation or metadata"
+    },
+    {
+      "path": "code/RedBlackRat.lean",
+      "bytes": 935,
+      "sha256": "ef27a4212c555dd608cce08f6396ccdc5f89214ffdb084b146f2c43fafb70786",
+      "scope": "Apache-2.0"
+    },
+    {
+      "path": "code/RedBlackRat/CLRS/Delete.lean",
+      "bytes": 10447,
+      "sha256": "4827a4b7f5b54f43c1dc0ca8489b4dc51b5b4b056f41ea8bc33daa91e29d48aa",
+      "scope": "Apache-2.0"
+    },
+    {
+      "path": "code/RedBlackRat/CLRS/DeleteCorrect.lean",
+      "bytes": 246492,
+      "sha256": "74f551e893622781f8a193fd4bc269ba8065edcdc8dc6864265906d3c6ca17af",
+      "scope": "Apache-2.0"
+    },
+    {
+      "path": "code/RedBlackRat/CLRS/DeleteState.lean",
+      "bytes": 1320,
+      "sha256": "16a2b40bde57585b673a8f4d694b7e14da94d7f24c99437643879d8f013ddb59",
+      "scope": "Apache-2.0"
+    },
+    {
+      "path": "code/RedBlackRat/CLRS/DeleteStep.lean",
+      "bytes": 9940,
+      "sha256": "f675703007f27a07d7aaf44852fe8187e8d0c60d9aab50f5a52788b679440a79",
+      "scope": "Apache-2.0"
+    },
+    {
+      "path": "code/RedBlackRat/CLRS/Insert.lean",
+      "bytes": 3166,
+      "sha256": "e877a08cf364e805468cc78c49505e437de05f16e5c587fa298f1e155b8ea7a2",
+      "scope": "Apache-2.0"
+    },
+    {
+      "path": "code/RedBlackRat/CLRS/InsertCorrect.lean",
+      "bytes": 83827,
+      "sha256": "db04e6fedfe8cf006291f8d64f24f8d79581e81944267bca817a9f95ef7e2aa3",
+      "scope": "Apache-2.0"
+    },
+    {
+      "path": "code/RedBlackRat/CLRS/InsertState.lean",
+      "bytes": 783,
+      "sha256": "a4f38e22dfc9dcb44bc703b40cbf5629e39226d6daa312828943c9148bcc37a2",
+      "scope": "Apache-2.0"
+    },
+    {
+      "path": "code/RedBlackRat/CLRS/InsertStep.lean",
+      "bytes": 10497,
+      "sha256": "8003bc214ba1c2ebe9eea8c01dbcbc3e92c1e4d2acc3c74d913aa65afe26bfe8",
+      "scope": "Apache-2.0"
+    },
+    {
+      "path": "code/RedBlackRat/CLRS/Rotate.lean",
+      "bytes": 3588,
+      "sha256": "d9f38b4e7e35b6a4ebcdbbfc4234b66312c7a03686e11d59f048145c3ec816ef",
+      "scope": "Apache-2.0"
+    },
+    {
+      "path": "code/RedBlackRat/Construction/ABSpec.lean",
+      "bytes": 88667,
+      "sha256": "496a694847a4df437608d0182ea79271c343e47344dbad7048d411f044621177",
+      "scope": "Apache-2.0"
+    },
+    {
+      "path": "code/RedBlackRat/Construction/ActiveComponents.lean",
+      "bytes": 37856,
+      "sha256": "07267a0f20693b7a7bd78ee19a68d199d92b80ad1ede7e2679d009550e48439d",
+      "scope": "Apache-2.0"
+    },
+    {
+      "path": "code/RedBlackRat/Construction/ActivePayments.lean",
+      "bytes": 66995,
+      "sha256": "70dbc94e1be8339ddff79ec52d493dd84b8aae6bf0d57ae4e4a3aa19a07b871d",
+      "scope": "Apache-2.0"
+    },
+    {
+      "path": "code/RedBlackRat/Construction/AuxLive.lean",
+      "bytes": 9858,
+      "sha256": "6a85f61832ebc88617d2d0bac5e28f0a58c4e473d82ab43c69fb87fefead301b",
+      "scope": "Apache-2.0"
+    },
+    {
+      "path": "code/RedBlackRat/Construction/BoundaryPeak.lean",
+      "bytes": 12410,
+      "sha256": "6c8f2ee1d69a942e59a41b901ae30103c951f7b5f15e054cc6a5458e55689a4f",
+      "scope": "Apache-2.0"
+    },
+    {
+      "path": "code/RedBlackRat/Construction/DeleteAuxSpec.lean",
+      "bytes": 156000,
+      "sha256": "0fbc2272ff6eeb6d3e51ed42e9a2a64efaec2d53fb446a6f5d8bff4f651c9a12",
+      "scope": "Apache-2.0"
+    },
+    {
+      "path": "code/RedBlackRat/Construction/GenuineRunSpec.lean",
+      "bytes": 1977,
+      "sha256": "aea2d97c4a1352519c2b040e84d6333970f15011adc2856e341db2084289f506",
+      "scope": "Apache-2.0"
+    },
+    {
+      "path": "code/RedBlackRat/Construction/PruneChain.lean",
+      "bytes": 25829,
+      "sha256": "4f1d5c67247f1f5f53658a722937c45a87d4091f20b5e2cdd31d70320475acfb",
+      "scope": "Apache-2.0"
+    },
+    {
+      "path": "code/RedBlackRat/Construction/PruneCoverage.lean",
+      "bytes": 54157,
+      "sha256": "8d4209667fdffaf49e4685c16adb1746a3e50258eae528e3056a22e06c2691ab",
+      "scope": "Apache-2.0"
+    },
+    {
+      "path": "code/RedBlackRat/Construction/PruneRestoreSpec.lean",
+      "bytes": 105122,
+      "sha256": "6254df421e3bdb3fe298c1b4c265a1b9c73bd7593a7c0624c646dc1d2ae7e043",
+      "scope": "Apache-2.0"
+    },
+    {
+      "path": "code/RedBlackRat/Construction/Reachability.lean",
+      "bytes": 47095,
+      "sha256": "c9169ea81d6b1a086dd8399f522bfd2fdf0013b86f1c8da4b881a7570f2729e1",
+      "scope": "Apache-2.0"
+    },
+    {
+      "path": "code/RedBlackRat/Construction/RecolorSpec.lean",
+      "bytes": 26470,
+      "sha256": "bb4fe1c1bb47dee471c0c890de34cc1aea3c2b5f943188d06e306299a47f9cc3",
+      "scope": "Apache-2.0"
+    },
+    {
+      "path": "code/RedBlackRat/Construction/Specs.lean",
+      "bytes": 12468,
+      "sha256": "784516813194333638fd791315124532e462ee642a84e00e3bebd34914bf4904",
+      "scope": "Apache-2.0"
+    },
+    {
+      "path": "code/RedBlackRat/Context.lean",
+      "bytes": 18138,
+      "sha256": "6cb57f257e27e8d3a95c97a81a537d14e726a91ca20baad4db095dce544d090b",
+      "scope": "Apache-2.0"
+    },
+    {
+      "path": "code/RedBlackRat/Core.lean",
+      "bytes": 3759,
+      "sha256": "bf6f09d21fa06e2b2045f28e77f4214ac82ca690aa21f9906cd55b55db5b0143",
+      "scope": "Apache-2.0"
+    },
+    {
+      "path": "code/RedBlackRat/DenseKeys.lean",
+      "bytes": 5149,
+      "sha256": "d72d4a4361032a1a981bb74f4ee3287985bb7518cd78b0820d99ce4c2f8afe27",
+      "scope": "Apache-2.0"
+    },
+    {
+      "path": "code/RedBlackRat/RBProps.lean",
+      "bytes": 3065,
+      "sha256": "e0a80ed624d325e291585c2e1e5a3244d11b12721359a008f18b0574acce1889",
+      "scope": "Apache-2.0"
+    },
+    {
+      "path": "code/RedBlackRat/Shapes.lean",
+      "bytes": 4190,
+      "sha256": "3dee60c058b866afc82279d112ee3aa9d8c1e5075cbadc6aea125c1ff77a2f3f",
+      "scope": "Apache-2.0"
+    },
+    {
+      "path": "code/THEOREM_MAP.md",
+      "bytes": 15992,
+      "sha256": "f136db73111061f22024a00b091fdcaa47a5ad373f354c203783f0c81b201ade",
+      "scope": "Release documentation or metadata"
+    },
+    {
+      "path": "code/examples/seven-black.json",
+      "bytes": 122,
+      "sha256": "af6d7b03a074f94e36ae61e730fb18563274911606dbf22fd14ca5252304d710",
+      "scope": "Apache-2.0"
+    },
+    {
+      "path": "code/examples/three-black.json",
+      "bytes": 70,
+      "sha256": "96e5ab47529a9cbfecaa8b6daaae7d7c61a1a6af2214e7ff358c889fa03ee757",
+      "scope": "Apache-2.0"
+    },
+    {
+      "path": "code/independent_clrs_check.py",
+      "bytes": 21904,
+      "sha256": "aae4236be9140ea26e73be57f29f24ee70f0362e61397c626647fa9c50c892a4",
+      "scope": "Apache-2.0"
+    },
+    {
+      "path": "code/lake-manifest.json",
+      "bytes": 145,
+      "sha256": "20d8c7dd51c7b6383eefae415ce31205da941cf16a78c61d57df512777fbfc57",
+      "scope": "Apache-2.0"
+    },
+    {
+      "path": "code/lakefile.toml",
+      "bytes": 109,
+      "sha256": "295d447b8575b7662b0352cbeab1f9276f4086b0bb51ed0df1c4c0527e72276b",
+      "scope": "Apache-2.0"
+    },
+    {
+      "path": "code/lean-toolchain",
+      "bytes": 25,
+      "sha256": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+      "scope": "Apache-2.0"
+    },
+    {
+      "path": "code/provenance/legacy-export-blobs.json",
+      "bytes": 19977,
+      "sha256": "5800d84f75e63537d1dbf10091bb8aa7223db512ca4388352878b4232179beea",
+      "scope": "Release documentation or metadata"
+    },
+    {
+      "path": "code/provenance/paper-reference.json",
+      "bytes": 4119,
+      "sha256": "7a8a83ef7881ee5f701cb2aee4aae1cdca607bdd1d9e267bf6e74c33fe29cbbc",
+      "scope": "Release documentation or metadata"
+    },
+    {
+      "path": "code/provenance/snapshot-files.json",
+      "bytes": 9901,
+      "sha256": "73d88a49764e8f4acc120143eb3d686df49806d8cc5aa92aa7183ba1b8ee8b74",
+      "scope": "Release documentation or metadata"
+    },
+    {
+      "path": "code/provenance/supplementary-files.json",
+      "bytes": 347,
+      "sha256": "edea62c35f272e26acfaddcbb9aa9bbd89e404074e0dcd8da7c2eadc099cdd09",
+      "scope": "Release documentation or metadata"
+    },
+    {
+      "path": "code/supplementary/AuditCounterexamples.lean",
+      "bytes": 24779,
+      "sha256": "2a29c88f617aac2945b01dc7b73450de463e97e79e8f28c3c03e71743e245827",
+      "scope": "Apache-2.0"
+    },
+    {
+      "path": "code/tools/CheckAxioms.lean",
+      "bytes": 8556,
+      "sha256": "28fffd981258e6270f53e0893d9ad1b4ee8ed658467abfd833597f2bfcabf9ea",
+      "scope": "Apache-2.0"
+    },
+    {
+      "path": "code/tools/CheckEnvironment.lean",
+      "bytes": 1415,
+      "sha256": "58ff9b94f98ca656032420a0f046193dd196262655963c8d4c088438cff42e1b",
+      "scope": "Apache-2.0"
+    },
+    {
+      "path": "code/tools/check_supplement.py",
+      "bytes": 838,
+      "sha256": "784ea27fe3cc3a0a64d01661f1fe8e817809194b1cadc3e5e1c54f3b05f06afb",
+      "scope": "Apache-2.0"
+    },
+    {
+      "path": "code/tools/reproduce.py",
+      "bytes": 5362,
+      "sha256": "e84fbdbc6551bf338f6e7c3f38b5b254d023ee2be5c1e50b3d2d5cfe45ba7668",
+      "scope": "Apache-2.0"
+    },
+    {
+      "path": "code/tools/verify_archive.py",
+      "bytes": 5725,
+      "sha256": "a73647bbef267574b3722d9774a2af2b0173b1eb7626f211d61897a4c629b07a",
+      "scope": "Apache-2.0"
+    },
+    {
+      "path": "paper/COPYRIGHT.md",
+      "bytes": 854,
+      "sha256": "c07e4173aaf19d9765488ccc2b790a754eafb3fcea67d891cb0a6845d9bbe1e1",
+      "scope": "Manuscript rights statement in paper/COPYRIGHT.md"
+    },
+    {
+      "path": "paper/README.md",
+      "bytes": 1040,
+      "sha256": "91125a1dd6a0abb86321f324c0717bd7f01c4b751e2c71de6d5512b98b136287",
+      "scope": "Manuscript rights statement in paper/COPYRIGHT.md"
+    },
+    {
+      "path": "paper/ab-figure.tex",
+      "bytes": 10342,
+      "sha256": "13e125aacbc965c6521789b6ad392b79b73ff3ad12e050297f9e697b6f59fc48",
+      "scope": "Manuscript rights statement in paper/COPYRIGHT.md"
+    },
+    {
+      "path": "paper/cleanup-structure-figure.tex",
+      "bytes": 8715,
+      "sha256": "8baf1891cc76ff89302fd18ed1858e542e8970d6e0a1752929111e15b8a04977",
+      "scope": "Manuscript rights statement in paper/COPYRIGHT.md"
+    },
+    {
+      "path": "paper/construction-figures.tex",
+      "bytes": 1651,
+      "sha256": "6eea7073ad7c19a118822acd4d8beac1f8c05cf007a96cec1dd9b43913e85590",
+      "scope": "Manuscript rights statement in paper/COPYRIGHT.md"
+    },
+    {
+      "path": "paper/constructions.tex",
+      "bytes": 28606,
+      "sha256": "09d5ed4faed78df1c7bec04feb39c691f40a1e0ab18cf80cbf599a6ea1436c7d",
+      "scope": "Manuscript rights statement in paper/COPYRIGHT.md"
+    },
+    {
+      "path": "paper/design-ab-closure.tex",
+      "bytes": 4992,
+      "sha256": "7e057986c86f5b1334300ac03156d8f28577d9e3567dfb17aa62ed090c0d4aa0",
+      "scope": "Manuscript rights statement in paper/COPYRIGHT.md"
+    },
+    {
+      "path": "paper/design-ab-preparation.tex",
+      "bytes": 4252,
+      "sha256": "01a33665f8a47d71e5274b8d515f14c0068f45a6e4ae1c0e1c5b5527827142fa",
+      "scope": "Manuscript rights statement in paper/COPYRIGHT.md"
+    },
+    {
+      "path": "paper/design-cleanup.tex",
+      "bytes": 12757,
+      "sha256": "c08919ed1ba23568e27a21a052dc4d0b55c815ad99fe254c5a8e945458dcb48d",
+      "scope": "Manuscript rights statement in paper/COPYRIGHT.md"
+    },
+    {
+      "path": "paper/design-global.tex",
+      "bytes": 6485,
+      "sha256": "0baa16da20fb0926584ab378bfe954b9f02bbabcba01cfdc381072d9d1a8becf",
+      "scope": "Manuscript rights statement in paper/COPYRIGHT.md"
+    },
+    {
+      "path": "paper/design-prune-figure.tex",
+      "bytes": 1927,
+      "sha256": "81b724dc03e1e6b83561c5d0e256a5699fe6feb3f074e20964213a9bba2f34b6",
+      "scope": "Manuscript rights statement in paper/COPYRIGHT.md"
+    },
+    {
+      "path": "paper/design-recolor-interface.tex",
+      "bytes": 4914,
+      "sha256": "3dda34ae63654ebe2ff4144cbb0fec94fc288e5245557f7a9ed1af79a9f6a919",
+      "scope": "Manuscript rights statement in paper/COPYRIGHT.md"
+    },
+    {
+      "path": "paper/example-ab-height-one.tex",
+      "bytes": 2462,
+      "sha256": "6bb499c67944d4f340e5c9100f0c181a96467c198694da47025bd4ff00340ccf",
+      "scope": "Manuscript rights statement in paper/COPYRIGHT.md"
+    },
+    {
+      "path": "paper/examples-ab-insertions.tex",
+      "bytes": 4174,
+      "sha256": "cd30af3d76c5124e8b31b246f05b6a99461dddcbf1929b890e56b25960b321cf",
+      "scope": "Manuscript rights statement in paper/COPYRIGHT.md"
+    },
+    {
+      "path": "paper/figures.tex",
+      "bytes": 1191,
+      "sha256": "f7875bada43968e89c2b5f7d1a9a5294716ea529362f47a044b6e612ff46da5d",
+      "scope": "Manuscript rights statement in paper/COPYRIGHT.md"
+    },
+    {
+      "path": "paper/main.bbl",
+      "bytes": 3764,
+      "sha256": "21c4bd27da8218fdf91a0e6bfe05a407ce249440d7d11a894e738f3125970f2e",
+      "scope": "Manuscript rights statement in paper/COPYRIGHT.md"
+    },
+    {
+      "path": "paper/main.pdf",
+      "bytes": 698226,
+      "sha256": "113c282e6746994d22d14c2e629e10ac5488facc68923a5141a968c695d8b12b",
+      "scope": "Manuscript rights statement in paper/COPYRIGHT.md"
+    },
+    {
+      "path": "paper/main.tex",
+      "bytes": 25836,
+      "sha256": "1952462fabf51c259c1607ecef6e9d6e7e89dd3767d04ae243c88cdba72683f1",
+      "scope": "Manuscript rights statement in paper/COPYRIGHT.md"
+    },
+    {
+      "path": "paper/preview-recolor-word.tex",
+      "bytes": 1237,
+      "sha256": "9b44a4e7a33910fec9c9c981715ad6954954c663862e264a23e8069d5b7a347a",
+      "scope": "Manuscript rights statement in paper/COPYRIGHT.md"
+    },
+    {
+      "path": "paper/program-build-reading.tex",
+      "bytes": 7070,
+      "sha256": "4d2069c5d483e610f5d09fc8e759618197ae45ea2efb23c8521b1b152e1ca64f",
+      "scope": "Manuscript rights statement in paper/COPYRIGHT.md"
+    },
+    {
+      "path": "paper/quantitative-design.tex",
+      "bytes": 6546,
+      "sha256": "6c636855a18eafe3da84d35bf9f27f5a4da2971bde45af8b5daafb40299caccb",
+      "scope": "Manuscript rights statement in paper/COPYRIGHT.md"
+    },
+    {
+      "path": "paper/quantitative.tex",
+      "bytes": 13915,
+      "sha256": "ba8b5870bcd812c9972f538c9cb2eedc0444e9dc5bfa78025f6c4e4cfd199474",
+      "scope": "Manuscript rights statement in paper/COPYRIGHT.md"
+    },
+    {
+      "path": "paper/reachability.tex",
+      "bytes": 14824,
+      "sha256": "46c74f73a5e567bff2103666be7105a668cff5cb6c8e8ed29c594a7d358b9c81",
+      "scope": "Manuscript rights statement in paper/COPYRIGHT.md"
+    },
+    {
+      "path": "paper/reading-ab-programs.tex",
+      "bytes": 4180,
+      "sha256": "6e6b114be05410454ec3f866a8cf0ed821c21a30398ea8c7e35e58ed398c7e19",
+      "scope": "Manuscript rights statement in paper/COPYRIGHT.md"
+    },
+    {
+      "path": "paper/references.bib",
+      "bytes": 3326,
+      "sha256": "cca8b7a36b4674b8ee00e911c25cadfab05930fcf417b45c84c1b87f1a09644e",
+      "scope": "Manuscript rights statement in paper/COPYRIGHT.md"
+    },
+    {
+      "path": "paper/related.tex",
+      "bytes": 6489,
+      "sha256": "1322ea5b1b0c64837c393a8ce33f37ab010b4dac9e45332beb87194b00c5150c",
+      "scope": "Manuscript rights statement in paper/COPYRIGHT.md"
+    },
+    {
+      "path": "paper/restore-example.tex",
+      "bytes": 4454,
+      "sha256": "f4da351b8fe5b10f819036f89777aaf4a4de621e21fa96819ae79bba313bd863",
+      "scope": "Manuscript rights statement in paper/COPYRIGHT.md"
+    },
+    {
+      "path": "paper/verification.tex",
+      "bytes": 12631,
+      "sha256": "38bedddab0c63c764c7f9ab6c8f788e2c8f83a2ecfd100abf8fdb58f0df49182",
+      "scope": "Manuscript rights statement in paper/COPYRIGHT.md"
+    }
+  ]
+}

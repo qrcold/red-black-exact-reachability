@@ -1,0 +1,32 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,
+ b/.style={circle,draw,fill=black,text=white,minimum size=8mm,inner sep=1pt},
+ r/.style={circle,draw,fill=white,minimum size=8mm,inner sep=1pt},
+ e/.style={draw,rounded corners=1pt,minimum width=8mm,minimum height=6mm,inner sep=2pt},
+ every path/.style={thick}]
+\node[b] (q) at (0,0) {$q_{\mathrm B}$};
+\node[r] (a) at (-1.1,-1.1) {$a_{\mathrm R}$};
+\node[r] (b) at (1.1,-1.1) {$b_{\mathrm R}$};
+\node[e] (e1) at (-1.65,-2.25) {$X_1$};
+\node[e] (e2) at (-.55,-2.25) {$X_2$};
+\node[e] (e3) at (.55,-2.25) {$X_3$};
+\node[e] (e4) at (1.65,-2.25) {$X_4$};
+\draw(q)--(a);\draw(q)--(b);
+\draw(a)--(e1);\draw(a)--(e2);\draw(b)--(e3);\draw(b)--(e4);
+\node[r] (qq) at (6.5,0) {$q_{\mathrm R}$};
+\node[b] (aa) at (5.4,-1.1) {$a_{\mathrm B}$};
+\node[b] (bb) at (7.6,-1.1) {$b_{\mathrm B}$};
+\node[e] (ee1) at (4.85,-2.25) {$X_1$};
+\node[e] (ee2) at (5.95,-2.25) {$X_2$};
+\node[e] (ee3) at (7.05,-2.25) {$X_3$};
+\node[e] (ee4) at (8.15,-2.25) {$X_4$};
+\draw(qq)--(aa);\draw(qq)--(bb);
+\draw(aa)--(ee1);\draw(aa)--(ee2);\draw(bb)--(ee3);\draw(bb)--(ee4);
+\draw[-{Stealth}] (2.05,-1.1)--(4.35,-1.1)
+ node[midway,above,font=\footnotesize] {A/B insertions}
+ node[midway,below,font=\footnotesize] {auxiliary deletions};
+\end{tikzpicture}
+\caption{Recolor under a black external parent, for $h\in\mathbb N$. Each $X_i\in\E_h$, $1\le i\le4$, is a specified literal subtree. At the global root the right-hand $q$ is black instead. The temporary nodes are introduced inside $X_4$'s interval and all disappear before this operation endpoint.}\label{fig:recolor}
+\end{figure}
+

@@ -1,0 +1,119 @@
+{
+  "title": "Exact Reachability of Red-Black Search Trees by CLRS Insertions and Deletions",
+  "author": "Yifei He",
+  "affiliation": "Zhejiang University",
+  "manuscript_date": "2026-10-31",
+  "pages": 48,
+  "formal_verification_section": 6,
+  "source_snapshot": "1ac15ae14c16c89a4056dda54af9564b921ea0d2",
+  "pdf": {
+    "path": "paper/main.pdf",
+    "sha256": "113c282e6746994d22d14c2e629e10ac5488facc68923a5141a968c695d8b12b"
+  },
+  "original_tex_zip": {
+    "name": "red-black-exact-reachability-arxiv-Yifei-He-20261031.zip",
+    "sha256": "93ec6e67fbc9271a3bc28ade57456a9895b0cbd417bacd3339dee1779bb2b93b"
+  },
+  "tex_files": [
+    {
+      "path": "paper/ab-figure.tex",
+      "sha256": "13e125aacbc965c6521789b6ad392b79b73ff3ad12e050297f9e697b6f59fc48"
+    },
+    {
+      "path": "paper/cleanup-structure-figure.tex",
+      "sha256": "8baf1891cc76ff89302fd18ed1858e542e8970d6e0a1752929111e15b8a04977"
+    },
+    {
+      "path": "paper/construction-figures.tex",
+      "sha256": "6eea7073ad7c19a118822acd4d8beac1f8c05cf007a96cec1dd9b43913e85590"
+    },
+    {
+      "path": "paper/constructions.tex",
+      "sha256": "09d5ed4faed78df1c7bec04feb39c691f40a1e0ab18cf80cbf599a6ea1436c7d"
+    },
+    {
+      "path": "paper/design-ab-closure.tex",
+      "sha256": "7e057986c86f5b1334300ac03156d8f28577d9e3567dfb17aa62ed090c0d4aa0"
+    },
+    {
+      "path": "paper/design-ab-preparation.tex",
+      "sha256": "01a33665f8a47d71e5274b8d515f14c0068f45a6e4ae1c0e1c5b5527827142fa"
+    },
+    {
+      "path": "paper/design-cleanup.tex",
+      "sha256": "c08919ed1ba23568e27a21a052dc4d0b55c815ad99fe254c5a8e945458dcb48d"
+    },
+    {
+      "path": "paper/design-global.tex",
+      "sha256": "0baa16da20fb0926584ab378bfe954b9f02bbabcba01cfdc381072d9d1a8becf"
+    },
+    {
+      "path": "paper/design-prune-figure.tex",
+      "sha256": "81b724dc03e1e6b83561c5d0e256a5699fe6feb3f074e20964213a9bba2f34b6"
+    },
+    {
+      "path": "paper/design-recolor-interface.tex",
+      "sha256": "3dda34ae63654ebe2ff4144cbb0fec94fc288e5245557f7a9ed1af79a9f6a919"
+    },
+    {
+      "path": "paper/example-ab-height-one.tex",
+      "sha256": "6bb499c67944d4f340e5c9100f0c181a96467c198694da47025bd4ff00340ccf"
+    },
+    {
+      "path": "paper/examples-ab-insertions.tex",
+      "sha256": "cd30af3d76c5124e8b31b246f05b6a99461dddcbf1929b890e56b25960b321cf"
+    },
+    {
+      "path": "paper/figures.tex",
+      "sha256": "f7875bada43968e89c2b5f7d1a9a5294716ea529362f47a044b6e612ff46da5d"
+    },
+    {
+      "path": "paper/main.bbl",
+      "sha256": "21c4bd27da8218fdf91a0e6bfe05a407ce249440d7d11a894e738f3125970f2e"
+    },
+    {
+      "path": "paper/main.tex",
+      "sha256": "1952462fabf51c259c1607ecef6e9d6e7e89dd3767d04ae243c88cdba72683f1"
+    },
+    {
+      "path": "paper/preview-recolor-word.tex",
+      "sha256": "9b44a4e7a33910fec9c9c981715ad6954954c663862e264a23e8069d5b7a347a"
+    },
+    {
+      "path": "paper/program-build-reading.tex",
+      "sha256": "4d2069c5d483e610f5d09fc8e759618197ae45ea2efb23c8521b1b152e1ca64f"
+    },
+    {
+      "path": "paper/quantitative-design.tex",
+      "sha256": "6c636855a18eafe3da84d35bf9f27f5a4da2971bde45af8b5daafb40299caccb"
+    },
+    {
+      "path": "paper/quantitative.tex",
+      "sha256": "ba8b5870bcd812c9972f538c9cb2eedc0444e9dc5bfa78025f6c4e4cfd199474"
+    },
+    {
+      "path": "paper/reachability.tex",
+      "sha256": "46c74f73a5e567bff2103666be7105a668cff5cb6c8e8ed29c594a7d358b9c81"
+    },
+    {
+      "path": "paper/reading-ab-programs.tex",
+      "sha256": "6e6b114be05410454ec3f866a8cf0ed821c21a30398ea8c7e35e58ed398c7e19"
+    },
+    {
+      "path": "paper/references.bib",
+      "sha256": "cca8b7a36b4674b8ee00e911c25cadfab05930fcf417b45c84c1b87f1a09644e"
+    },
+    {
+      "path": "paper/related.tex",
+      "sha256": "1322ea5b1b0c64837c393a8ce33f37ab010b4dac9e45332beb87194b00c5150c"
+    },
+    {
+      "path": "paper/restore-example.tex",
+      "sha256": "f4da351b8fe5b10f819036f89777aaf4a4de621e21fa96819ae79bba313bd863"
+    },
+    {
+      "path": "paper/verification.tex",
+      "sha256": "38bedddab0c63c764c7f9ab6c8f788e2c8f83a2ecfd100abf8fdb58f0df49182"
+    }
+  ]
+}

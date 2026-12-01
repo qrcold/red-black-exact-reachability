@@ -1,0 +1,41 @@
+\subsection{Choosing a predecessor and identifying the remaining task}
+\paragraph{A legal predecessor with a controlled return path.}\label{des:global-predecessor}
+The empty and singleton targets are base cases. Fix a finite globally legal target $T$ with $|T|\ge2$. The target prescribes colors and child links as well as keys, so a plan based on its last insertion must control every rotation and color change of that insertion. The obstruction in \cref{prop:three} already shows that target-key insertions alone do not always suffice. We choose instead to remove one target leaf by an ordinary deletion, obtaining a particular smaller legal tree $T^-$. Induction can then construct that exact tree, leaving the separate task of finding a forward program from $T^-$ back to $T$. This is a strategy with a useful division of work: deletion supplies the legal smaller state, and the local analysis controls its restoration.
+
+\paragraph{Which leaf should be removed?}\label{des:global-red-leaf}
+A red leaf is a first choice because its deletion has a one-insertion exact return. It contributes no black unit, so deletion needs no repair and changes no other field. Reinsertion reaches the same empty position, creates a red leaf, and stops at the unchanged black parent. This explains the priority of the red-leaf branch in the selected construction.
+
+\paragraph{Choosing a region before choosing a black leaf.}\label{des:global-black-region}
+Without a red leaf, we must consider a black leaf and the resulting black-height deficit. To keep the target's child links easy to recover, we look for a deletion path that uses a color-only repair case. A black sibling with two black children is useful for precisely this reason: the CLRS case reddens that sibling and moves the deficit to the parent without a rotation. Thus a region with all-black descendants gives control of the cases encountered along the path.
+
+Such a region is always available in the cases where it is needed. If a red node remains, choose one of greatest depth, with key $q$. It has no red proper descendant; its two child trees are consequently all black. Red--black validity makes them perfect trees with the same number $s\in\mathbb N$ of nonempty levels, and the absence of a red leaf gives $s\ge1$. The deficit propagates through these descendants and is absorbed when the red top $q$ is blackened. Its external parent is black. If the entire target is all black, the same propagation ends at the global root, where the additional black unit is discarded. The coverage proof in \cref{lem:coverage} makes these cases precise.
+
+\paragraph{Why use the leftmost leaf?}\label{des:global-leftmost}
+Inside the selected perfect all-black region, every leaf has all-black siblings along its path to the top. Taking the leftmost leaf keeps every deficit focus on the left and every sibling on the right. Other leaf choices require the mirror cases, possibly with changes of side along the path. Thus the choice of region controls the substantive deletion behavior, whereas the leftmost convention gives a uniform orientation for stating and verifying the construction.
+
+\paragraph{A calculation with child height two.}\label{des:global-seven}
+For this example, for each rational $x$ write $b_x:=\B{x}{\NIL}{\NIL}$ and $r_x:=\R{x}{\NIL}{\NIL}$ for black and red leaves. Consider the globally rooted all-black target
+\[
+T_\star=\B{4}{\B{2}{b_1}{b_3}}{\B{6}{b_5}{b_7}}.
+\]
+Both child trees have two nonempty levels, so the child-height parameter is $s=2$. Deleting key $1$ first reddens its black sibling $3$, then reddens the black sibling $6$ at the next level; the deficit finally exits at the global root $4$. No child link changes except the removal of the leaf. Denote the resulting predecessor by $T_\star^-$ and the tree after reinserting $1$ by $W_0$. The two complete-operation endpoints are
+\[
+\begin{aligned}
+T_\star^-&=\B{4}{\B{2}{\NIL}{r_3}}{\R{6}{b_5}{b_7}},\\
+W_0&=\B{4}{\B{2}{r_1}{r_3}}{\R{6}{b_5}{b_7}}.
+\end{aligned}
+\]
+\input{design-prune-figure}
+Reinsertion stops at black parent $2$, so it recovers the missing key but leaves several colors different from their target values.
+
+\paragraph{The local ability still required.}\label{des:global-two-tasks}
+At $W_0$, blackening leaves $1$ and $3$ while leaving their parent $2$ black would increase only the left-side black-height at node $4$. To keep everything outside this region fixed, the required compensation is to make $2$ red at the same time. This gives the desired state
+\[
+W_1=\B{4}{\R{2}{b_1}{b_3}}{\R{6}{b_5}{b_7}}.
+\]
+The second desired change blackens $2$ and $6$. Here their parent $4$ is the global root, so it must remain black, giving $T_\star$. These two transitions specify tasks to be implemented by complete allowed updates; assigning the displayed colors directly is not an available operation. \Cref{lem:recolor} will implement both tasks by auxiliary insertions and deletions, and \hyperref[des:restore-example-program]{the explicit restoration below} supplies the actual operation list for this target.
+
+The nonroot and root conditions have different roles. In the first task, the black external parent is $4$, and replacing a black top with a red top offsets the added black unit in each child. In the second task there is no external height-matching condition, and standard final root blackening retains the required black root. More generally, when the selected top was originally red under a black external parent, the last local task restores that red top instead of using the global-root version.
+
+\paragraph{What must be passed to the next level?}\label{des:global-bottom-up}
+After the first desired transition, the region rooted at $2$ is correct internally and differs from its target only in its red root. That remaining difference is exactly what the next level can use: its other child root $6$ was reddened by the pruning deletion, so the parent $4$ now has two red children over the correct original black subtrees. This yields the restoration invariant: the repaired region is exact below its root, and its root-color difference supplies a red child to the next level. For this particular local repair rule, the order is constrained by readiness. At $W_0$, node $4$ has one black child and one red child, so the same two-red-children task cannot be performed there first. Repairing below it creates the required input for the next step. The general statement and its complete proof are in \cref{lem:prunerestore}.

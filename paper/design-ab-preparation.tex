@@ -1,0 +1,32 @@
+\paragraph{Work backward from the desired red exit.}\label{des:ci-backward-target}
+The cleanup calculation has supplied a target interface: an insertion should expose the original all-black tree as the left child of a red focus. We now design an input preparation for that task. Fix $h\in\mathbb N$ with $h\ge1$, and write the specified original tree as
+\[
+E=\B{v}{X_1}{X_2},
+\]
+where $X_1,X_2$ are perfect all-black trees of black-height $h-1$. A new red leaf placed below a black node cannot carry fixup out of this tree. A line-case rotation can repair a red-parent conflict, but it ends that insertion with a black local root. Since $h>0$, the desired red root has the nonempty original core as a left child, so it cannot be the newly placed red leaf itself. To obtain the required \emph{red} exit, our plan instead ends with an uncle-red promotion. The line case will be used earlier to prepare its red uncle.
+
+In the last uncle-red case, neither child link of the uncle changes. Consequently, if the final left child must be $E$, the uncle immediately before this case should be the original node $v$, colored red, already having its original children $X_1,X_2$. For the candidate layouts, let $r,w\in\mathbb Q$ be auxiliary keys, let $X_3$ be another specified perfect all-black tree of black-height $h-1$, and let $V'$ be a finite locally valid black-rooted tree of that same black-height, allowing $\NIL$. Require strict search ordering of each complete displayed constructor, including all comparisons across empty children. A suitable preparation for the last phase is therefore
+\[
+\B{r}{\R{v}{X_1}{X_2}}{\R{w}{X_3}{V'}},
+\]
+in which the right region $V'$ must additionally support a further smaller insertion construction exporting a red focus. The last promotion then blackens $v,w$ and reddens $r$. This is a target state in a design calculation, not a state whose reachability has already been established.
+
+\paragraph{Why the old right child is placed on the left of the separator.}\label{des:ci-core-rotation}
+The right--right line case gives a way to produce that preparation. Immediately before its rotation, the relevant transient layout would be
+\[
+\B{v}{X_1}{\R{r}{X_2}{\R{w}{X_3}{V'}}}.
+\]
+Here $r,w$ are red and $X_1$ has a black root, possibly $\NIL$. The case blackens $r$, reddens $v$, and left-rotates at $v$, producing the preceding black-rooted preparation. During that rotation the assignment to the old root's right child is
+\[
+v.\mathrm{right}\ \gets\ r.\mathrm{left}.
+\]
+For the rotation to recover the literal right child $X_2$ of $v$, the pre-rotation left child of $r$ must therefore be $X_2$. This is a conditional necessity of the selected rotation plan. It explains the placement of $X_2$ before the rotation is verified, rather than inferring a design rule merely from the eventual successful output.
+
+\paragraph{Keep a smaller region available for each phase.}\label{des:ci-repeatable-region}
+Let $V$ likewise denote a finite locally valid black-rooted tree of black-height $h-1$, allowing $\NIL$. Before the smaller insertion creates the displayed red node $w$, the proposed positive-height input consequently has the form
+\[
+\B{v}{X_1}{\R{r}{X_2}{V}}.
+\]
+Its black root keeps this preparation compatible with an arbitrary legal external parent. Its red right child $r$ is the parent needed for the first line case. The left child $X_2$ of $r$ supplies the original link recovered by that rotation. The right child $V$ of $r$ is reserved for a smaller instance of the red-exit task. All displayed constructors must satisfy the complete search ordering; in particular $v<r$ even if $X_2=\NIL$.
+
+The first smaller call must both prepare the red uncle and leave a right region $V'$ on which a second call of the same type can run. The second call then uses that uncle to export the desired red focus. This requirement guides our choice of a recursively repeatable preparation: $V$ and the successive output right regions must belong to the same smaller-height family. At height zero the reserved region is empty and one insertion provides the base red focus. The following families encode this choice. The two-phase calculation below checks closure, and \cref{lem:ab} proves reachability by complete insertions.

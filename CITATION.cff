@@ -1,0 +1,18 @@
+cff-version: "1.2.0"
+message: "If you use this software, cite the exact release with this metadata and cite the accompanying manuscript."
+title: "Exact Reachability of Red-Black Search Trees by CLRS Insertions and Deletions"
+type: software
+authors:
+  - family-names: He
+    given-names: Yifei
+    affiliation: Zhejiang University
+version: "0.1.0"
+doi: "10.5281/zenodo.24706935"
+preferred-citation:
+  type: manuscript
+  title: "Exact Reachability of Red-Black Search Trees by CLRS Insertions and Deletions"
+  authors:
+    - family-names: He
+      given-names: Yifei
+      affiliation: Zhejiang University
+  year: 2026

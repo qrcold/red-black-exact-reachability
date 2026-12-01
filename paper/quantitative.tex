@@ -1,0 +1,148 @@
+\section{Quantitative Properties of the Construction}\label{sec:quant}
+All statements in this section concern one selected annotated construction record $\mathcal W=(\sigma,(T_i)_{i=0}^L,\eta)$ from \cref{alg:build}, with the annotation conventions of \cref{sec:model}. Here $\sigma$ is the operation program, $L$ is its number of operations, $(T_i)_{i=0}^L$ is its actual complete-operation boundary run, and $\eta$ records the serial Recolor batches and their temporary creation/deletion pairings. The records counted below, including the local restoration records, consist of permanent insertions and whole completed Recolor batches; no unfinished batch crosses either end of such a record. The statements hold simultaneously for the selected record. Different choices of a red leaf or deepest red node can change its exact length; there is no unique length determined by the target size alone.
+
+The accounting follows the program's composition. Operation counts and temporary creation counts add when a restoration is appended. Peaks combine by maximum: the predecessor run is finished before restoration starts, and each Recolor batch is cleaned up before another begins. We first count one batch and one path restoration, then carry all quantities through the same node-count induction. Temporary creations accumulate across batches even though only one batch is alive at a time.
+
+\subsection{Exact accounting for batches and restorations}
+\begin{definition}[Update and event counts]\label{def:counts}
+Let $I(\sigma)$ and $D(\sigma)$ be the numbers of insertion and deletion operations in the finite program $\sigma$, and put $L(\sigma)=I(\sigma)+D(\sigma)$, its number of operations. For an annotated record $\mathcal W$ as above, let $\mathcal A_{\mathcal W}$ be the finite set of insertion events designated temporary by $\eta$, distinguished by their insertion positions in $\sigma$, and define $A(\mathcal W)=|\mathcal A_{\mathcal W}|$. A singleton insertion or a pruned-leaf restoration is permanent and contributes zero to $A(\mathcal W)$.
+\end{definition}
+
+\begin{definition}[Boundary peaks]\label{def:peaks}
+Fix an annotated record $\mathcal W=(\sigma,(T_i)_{i=0}^L,\eta)$, where $L=L(\sigma)$. For every event $e\in\mathcal A_{\mathcal W}$, the annotation gives its insertion position $a_e$ and its paired deletion position $d_e$ in the same completed batch, with $1\le a_e<d_e\le L$. For every integer boundary index $i\in\{0,\ldots,L\}$, define
+\begin{equation}\label{eq:peak-def}
+\begin{aligned}
+\live(\mathcal W,i)&=\{e\in\mathcal A_{\mathcal W}:a_e\le i<d_e\},\\
+P(\mathcal W)&=\max_{0\le i\le L}|T_i|,\qquad
+Q(\mathcal W)=\max_{0\le i\le L}|\live(\mathcal W,i)|.
+\end{aligned}
+\end{equation}
+Thus $\live(\mathcal W,i)$ is the set of still-live temporary creation events in this actual annotated run, and $|\live(\mathcal W,i)|$ is their number; neither is determined by the tree value $T_i$ alone. Because batches are serial and completed before the next begins, these events correspond precisely to the temporary nodes of the currently unfinished batch. Between batches the set is empty and its cardinality is zero. A later permanent insertion reusing an earlier temporary rational key is a different event and does not belong to the set through that earlier event.
+\end{definition}
+
+When one record is fixed, we abbreviate $I(\sigma)$, $D(\sigma)$, and $L(\sigma)$ by $I$, $D$, and $L$. Likewise, $A$, $P$, and $Q$ abbreviate $A(\mathcal W)$, $P(\mathcal W)$, and $Q(\mathcal W)$. All six quantities in a local statement refer to that same record. If programs concatenate with their actual runs and annotations, their node peaks are the maximum of their separate peaks. In this construction no batch straddles a concatenation boundary, so their temporary peaks also combine by maximum.
+
+\begin{lemma}[Exact cost and peaks of Recolor]\label{lem:recolor-cost}
+Fix a completed Recolor batch of parameter $h\in\mathbb N$, starting in a tree with $N\in\mathbb N$ nodes, and its annotated record $\mathcal W$. Put $m_h=2^{h+1}-1$. Then
+\begin{equation}\label{eq:recolor-cost}
+I=D=A=m_h,\qquad L=2m_h,\qquad P=N+m_h,\qquad Q=m_h.
+\end{equation}
+The batch starts and ends with zero live temporary nodes.
+\end{lemma}
+\begin{proof}
+\Cref{lem:recolor} gives $m_h$ fresh insertions followed by deletion of exactly those $m_h$ nodes. Each insertion adds one node. Each deletion here removes one existing node; rotations and color changes preserve node count. Thus the boundary counts increase from $N$ to $N+m_h$ and then decrease to $N$, attaining their maximum between the two phases. Every inserted node is temporary and survives to the end of the insertion phase; all are removed in cleanup. This gives the temporary maximum and both zero endpoints.
+\end{proof}
+
+To sum these batch costs along the restoration path, keep the height parameters distinct. In \cref{lem:prunerestore}, $s\in\mathbb N$ is the height of either perfect child of the selected top, and the Recolor parameters are $h=0,\ldots,s-1$. For the cost sequences below we use $H=s+1\in\mathbb N$, the number of nonempty levels of the original complex configuration. Thus a complex restore has $H\ge2$, contains $H-1$ batches of parameters $0,\ldots,H-2$, and has largest batch size $2^{H-1}-1$. The formal base case $H=1$ represents the initial leaf insertion without any batch.
+
+\begin{definition}[Path-restoration costs]\label{def:restorecost}
+Define sequences $r,c:\mathbb N\longrightarrow\mathbb N$ by $r_0=c_0=0$, $r_1=1$, $c_1=0$, and, for each $H\in\mathbb N$ with $H\ge1$, by
+\begin{equation}\label{eq:cost-rec}
+r_{H+1}=r_H+2(2^H-1),\qquad c_{H+1}=c_H+(2^H-1).
+\end{equation}
+Here $r_H$ is the restoration's update count and $c_H$ its temporary creation count. Increasing $H$ by one appends the next Recolor batch, which explains the two increments in \cref{eq:cost-rec}. The height-zero values are convenient formal base values, not costs of a complex restore.
+\end{definition}
+
+\begin{lemma}[Local exact formulas]\label{lem:localcost}
+For every $H\in\mathbb N$ with $H\ge1$,
+\begin{align}\label{eq:cost-closed}
+c_H&=2^H-H-1,& r_H&=2^{H+1}-2H-1=1+2c_H.
+\end{align}
+For a complex restore from \cref{lem:prunerestore}, set $H=s+1\ge2$ and $n=|T|\in\mathbb N$, and fix its annotated record $\mathcal W$. It has
+\begin{equation}\label{eq:restore-counts}
+A=c_H,\qquad D=c_H,\qquad I=1+c_H,\qquad L=r_H,
+\end{equation}
+and, for $H\ge2$,
+\begin{equation}\label{eq:restore-peaks}
+P=n+2^{H-1}-1,\qquad Q=2^{H-1}-1.
+\end{equation}
+Consequently its local bounds are
+\begin{equation}\label{eq:restore-localbounds}
+r_H+3\le2n,\qquad c_H+2\le n,\qquad
+2P+1\le3n,\qquad 2Q+1\le n.
+\end{equation}
+For a red-leaf restoration record with target size $n$, $L=I=1$, $D=A=Q=0$, and $P=n$.
+\end{lemma}
+\begin{proof}
+The sum of batch sizes is
+\[
+c_H=\sum_{j=0}^{H-2}(2^{j+1}-1)=2^H-H-1,
+\]
+with the sum empty at $H=1$. Add the one permanent leaf insertion and twice this sum for $r_H$. This proves \cref{eq:cost-closed,eq:restore-counts} and also verifies \cref{eq:cost-rec} directly.
+
+The initial leaf insertion raises the node count from $n-1$ to $n$. Every subsequent batch starts and ends with $n$ nodes and no live temporary nodes. By \cref{lem:recolor-cost}, the largest batch is the final one, with size $2^{H-1}-1$. It attains both maxima in \cref{eq:restore-peaks}.
+
+The original complex configuration has $2^H-1$ nodes, so $n\ge2^H-1$. Since $H\ge2$,
+\[
+r_H+3=2^{H+1}-2H+2\le2^{H+1}-2\le2n,
+\]
+and $c_H+2=2^H-H+1\le2^H-1\le n$. Also $2Q+1=2^H-1\le n$. Substitution into $P=n+Q$ gives $2P+1\le3n$. The red-leaf assertions follow from its single insertion. In every nontrivial red-leaf case $n\ge2$, so $2P+1=2n+1\le3n$ and $2Q+1=1\le n$ as well.
+\end{proof}
+
+\input{quantitative-design}
+
+\subsection{Global bounds for the same witnessing program}
+The next theorem carries one actual annotated record through the node-count induction. The preceding calculation explains the update bound; the proof also preserves the exact counts and both maxima for that same record.
+
+\begin{theorem}[Simultaneous quantitative reachability]\label{thm:quant}
+Every globally legal target $T$ with $n=|T|\in\mathbb N$ and $n>0$ admits one annotated construction record $\mathcal W$ whose program is an exact witness from \cref{thm:exact} and whose six nonnegative integer quantities $A,I,D,L,P,Q$, as defined above for that same record, satisfy
+\begin{align}\label{eq:globalcounts}
+D&=A,& I&=n+A,& L&=n+2A,\\
+\label{eq:globalbounds}
+L+2n&\le n^2+2,& 2P+1&\le3n,& 2Q+1&\le n.
+\end{align}
+For the empty target the empty annotated witnessing record has all six quantities zero; the update inequality still holds, while the two peak inequalities are asserted only for $n>0$.
+\end{theorem}
+\begin{proof}
+Carry these quantities through the same induction as \cref{thm:exact}. For the empty program all counts and peaks are zero. For a singleton, $I=L=P=1$ and $D=A=Q=0$, and every asserted inequality holds.
+
+For a target of size $n\ge2$, let the inductively constructed predecessor of size $n-1$ have annotated record $\mathcal W^-$, with counts $A^-,I^-,D^-,L^-$ and peaks $P^-,Q^-$. Let $\mathcal W^\rho$ be the chosen restoration record and put $a=A(\mathcal W^\rho)$. It has $a$ deletions, $1+a$ insertions, and $1+2a$ updates, by \cref{lem:localcost}; in the red-leaf case $a=0$. The concatenated record $\mathcal W$ uses these actual two runs and their serial annotations. Additivity of the actual operation counts gives
+\[
+A=A^-+a,\quad D=D^-+a=A,\quad
+I=I^-+1+a=n+A,\quad L=n+2A.
+\]
+These equations concern the concatenated program itself, not programs chosen separately for each quantity.
+
+For the update bound, write $f(n)=n^2-2n+2$ for $n\ge1$. The induction hypothesis says $L^-\le f(n-1)$. A red-leaf restore costs $1\le2n-3$, and a complex restore costs $r_H\le2n-3$ by \cref{eq:restore-localbounds}. Since $f(n)-f(n-1)=2n-3$, their concatenation has $L\le f(n)$. This is equivalent to the first inequality in \cref{eq:globalbounds}. The singleton starts this induction, and the empty case was checked separately.
+
+Let $p=P(\mathcal W^\rho)$ and $q=Q(\mathcal W^\rho)$ be the actual restore peaks. The predecessor is nonempty when $n\ge2$, so
+\[
+2P^-+1\le3(n-1)\le3n,\qquad
+2Q^-+1\le n-1\le n.
+\]
+The restore satisfies $2p+1\le3n$ and $2q+1\le n$ by \cref{lem:localcost}. Taking maximum under concatenation gives $P=\max(P^-,p)$ and $Q=\max(Q^-,q)$, hence the two remaining inequalities. Every batch is complete at the join, which is exactly the hypothesis needed for the temporary maximum rule. This completes the simultaneous induction.
+\end{proof}
+
+\begin{corollary}[Size-only consequences]\label{cor:sizebounds}
+For $n>0$, the annotated witnessing record $\mathcal W$ of \cref{thm:quant}, with its quantities abbreviated as above, satisfies
+\begin{align}\label{eq:size-bounds}
+L&\le n^2-2n+2,&
+2A&\le(n-1)(n-2),\\
+P&\le\left\lfloor\frac{3n-1}{2}\right\rfloor,&
+Q&\le\left\lfloor\frac{n-1}{2}\right\rfloor.
+\end{align}
+In particular there are $O(n^2)$ complete updates and $O(n)$ nodes at operation boundaries.
+\end{corollary}
+\begin{proof}
+Substitute $L=n+2A$ into $L+2n\le n^2+2$, giving $2A\le n^2-3n+2=(n-1)(n-2)$. The peak bounds follow because the peaks are integers. The asymptotic statements restate these inequalities in the indicated units.
+\end{proof}
+
+\subsection{Attainment and dependence on the pruning history}
+\begin{proposition}[Attainment by the selected all-black construction]\label{prop:tight}
+Let $H\in\mathbb N$ with $H\ge1$, and let $T\in\E_H$ be a specified globally legal target. The selected construction record, using the singleton case when $H=1$ and the all-black-root reduction when $H\ge2$, has
+\begin{equation}\label{eq:tight}
+2P+1=3|T|,\qquad 2Q+1=|T|.
+\end{equation}
+This is attainment by this construction, not a lower bound on all possible witnessing programs.
+\end{proposition}
+\begin{proof}
+For $H=1$ the singleton has $P=1,Q=0$. For $H\ge2$, put $n=2^H-1$. The final restore has peak $p=n+2^{H-1}-1$ and temporary peak $q=2^{H-1}-1$ by \cref{lem:localcost}. Thus $2p+1=3n$ and $2q+1=n$. The preceding construction ends in a legal tree of size $n-1$, and its peaks satisfy $2P^-+1\le3(n-1)<3n$ and $2Q^-+1\le n-1<n$. Hence its peaks are strictly smaller than those of the last restore. The maxima for the complete program are therefore $p,q$ themselves.
+\end{proof}
+
+The recurrence retains more information than the size-only bound. Fix a selected construction record $\mathcal W$ with target $T$ of size $n=|T|$. Its \emph{aligned reverse pruning history} is the sequence of the literal predecessor choices used by $\Build(T)$, read from $T$ to its empty or singleton base case. Each step records its target, literal predecessor, pruning case and location, and selected restoration program; alignment means these are the same choices whose restoration programs concatenate to the program of $\mathcal W$. Let $\mathcal H$ be the multiset of parameters $H\in\mathbb N$ with $H\ge2$ of its complex restores. Red-leaf restores contribute no auxiliary events. With $A=A(\mathcal W)$ and $L=L(\sigma)$ for the program $\sigma$ of this same record, we have
+\begin{equation}\label{eq:history-sum}
+A=\sum_{H\in\mathcal H}(2^H-H-1),\qquad L=n+2\sum_{H\in\mathcal H}(2^H-H-1).
+\end{equation}
+Multiplicity matters: different restoration steps may have the same height parameter. These equations follow by unfolding the exact local counts and their additive recurrence. They are a mathematical expansion of the certified recurrence, rather than a claim that $A$ is a function of $n$ alone.
+
+The quadratic bound is the global update bound proved here. We claim neither a global $O(n\log n)$ update bound nor a linear bound on cumulative temporary creations. Operation count also differs from sequence-generation time, comparison count, rotations, rational bit complexity, and the memory cost of the proof representation.

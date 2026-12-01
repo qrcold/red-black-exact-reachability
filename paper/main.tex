@@ -1,0 +1,199 @@
+% !TeX program = pdflatex
+% !BIB program = bibtex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,tabularx,longtable}
+\usepackage{graphicx,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{algorithm,algpseudocode}
+\usepackage{placeins}
+\usepackage{aliascnt}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\makeatletter
+\def\theHALG@line{\thealgorithm.\arabic{ALG@line}}
+\makeatother
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+\crefname{theorem}{Theorem}{Theorems}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{corollary}{Corollary}{Corollaries}
+\crefname{definition}{Definition}{Definitions}
+\crefname{remark}{Remark}{Remarks}
+\hypersetup{pdftitle={Exact Reachability of Red-Black Search Trees by CLRS Insertions and Deletions},
+ pdfsubject={Constructive prescribed-color reachability and quantitative bounds},
+ pdfkeywords={red-black trees, reachability, CLRS, formal verification, Lean}}
+\newcommand{\NIL}{\mathsf{NIL}}
+\newcommand{\B}[3]{\mathsf{B}_{#1}(#2,#3)}
+\newcommand{\R}[3]{\mathsf{R}_{#1}(#2,#3)}
+\newcommand{\E}{\mathcal E}
+\newcommand{\U}{\mathcal U}
+\newcommand{\bh}{\operatorname{bh}}
+\newcommand{\keys}{\operatorname{keys}}
+\newcommand{\BST}{\operatorname{BST}}
+\newcommand{\Ins}{\operatorname{insert}}
+\newcommand{\Del}{\operatorname{delete}}
+\newcommand{\Rec}{\operatorname{Recolor}}
+\newcommand{\Build}{\operatorname{Build}}
+\newcommand{\Restore}{\operatorname{Restore}}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\DeclareMathOperator{\peak}{peak}
+\DeclareMathOperator{\live}{live}
+\setlength{\emergencystretch}{2em}
+\title{Exact Reachability of Red--Black Search Trees\texorpdfstring{\\}{: }by CLRS Insertions and Deletions}
+\author{Yifei He\\Zhejiang University}
+\date{}
+\begin{document}
+\makeatletter
+\begin{center}
+{\LARGE\@title\par}
+\medskip
+{\large\@author\par}
+\end{center}
+\makeatother
+\vspace{1em}
+\begin{abstract}
+The shape of a red--black search tree does not determine its coloring, and standard bottom-up insertion cannot produce every legal coloring. We give a construction that reaches any prescribed finite red--black search tree with rational keys from the empty tree using the standard CLRS insertion and deletion rules. The endpoint agrees with the prescribed tree in every key, color, and ordered child relation. Nodes designated for auxiliary use are called temporary; they are removed before the construction finishes. The proof implements a local recoloring by auxiliary insertions followed by deletions in decreasing key order, and combines this operation with a one-node prune--restore induction. For a target with $n>0$ nodes, let $L$ be the number of complete updates in the selected construction, $P$ its maximum node count after a complete update (including the initial state), $A$ its number of temporary insertion events, and $Q$ the maximum number of these events still alive at such a state. One construction simultaneously satisfies $L\le n^2-2n+2$, $2P+1\le3n$, and $2Q+1\le n$. Its insertion and deletion counts are exactly $n+A$ and $A$, so $L=n+2A$. The construction and these simultaneous guarantees are formalized in Lean; the mathematical proof is presented independently of the formalization.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+The usual definition of a red--black tree describes a class of legal states. An update algorithm describes a class of states that can actually arise. Equality of these classes is stronger than preservation of the representation invariant. In particular, an algorithm may preserve the invariant while reaching only some of its legal states. For analyses over all legal states, and for tests that attempt to realize prescribed internal states through a public update interface, this distinction matters.
+
+Reachability also depends on what is prescribed. A shape theorem may produce a tree with the desired ordered branching pattern while changing its colors. Standard CLRS insertion provides a small illustration: for keys $1<2<3$, all six insertion orders produce a black root $2$ and red children $1,3$. The tree on the same keys with all three nodes black is legal but is not insertion-reachable. It becomes reachable after inserting an additional key and deleting it. This example is proved in \cref{prop:three} and shown in \cref{fig:three}.
+
+Our result concerns the entire colored, keyed tree. We work with distinct rational keys and the standard bottom-up insertion and deletion rules of Cormen, Leiserson, Rivest, and Stein (CLRS) \cite[Chapter~13]{clrs2009}. Auxiliary rationals provide room for temporary nodes inside search intervals. They are subjected to ordinary updates; the construction has no separate primitive for recoloring or rotating a tree.
+
+\paragraph{Opening notation.}
+Write $\NIL$ for the empty tree. For a rational key $k$, $\Ins(k)$ and $\Del(k)$ are operation symbols for one complete standard CLRS insertion and deletion, respectively; insertion requires $k$ to be absent from the current tree and deletion requires it to be present. A \emph{program} is a finite list of these symbols. If executing it from a tree $T$ is defined, $\sigma(T)$ denotes its final tree. Programs act from left to right; juxtaposition denotes list concatenation, and a single operation also denotes its one-element list. Tree equality includes keys, colors, and ordered child links. Relative to a selected construction, a temporary node is an insertion occurrence designated for later deletion; reusing a key does not identify different occurrences. The precise tree and run conventions are recorded in \cref{sec:model}.
+
+\begin{theorem}[Exact reachability, introductory form]\label{thm:intro}
+For every finite legal black-rooted red--black search tree $T$ over $\mathbb Q$, there is a finite sequence $\sigma$ of standard CLRS insertions and deletions such that $\sigma(\NIL)=T$. Equality here includes the keys, all node colors, and the entire ordered recursive tree structure. Every temporary node created by the construction has been removed at the endpoint.
+\end{theorem}
+
+We first exhibit the coloring obstruction and then explain how the construction overcomes it. The detailed comparison with earlier work follows the proof in \cref{sec:related}; the distinction needed here is that the CLRS shape theorem of Mantler and Cameron \cite{mantlercameron2002} allows the output coloring to differ from the input.
+
+The same selected construction supports exact event counts, a quadratic bound on complete updates, and linear bounds on the number of nodes and temporary nodes at complete-operation boundaries. These are bounds on a witnessing sequence, not claims of shortest length or optimal space. They do not count bit operations on rational keys or heap use of a persistent representation. We state the precise quantities and prove their bounds in \cref{sec:quant}.
+
+The contribution is a specified-color construction for CLRS updates, together with its quantitative analysis and a kernel-checked formal proof. Earlier results on Olivi\'e insertion, CLRS shape construction, and direct generation of colored states concern different reachability requirements. We compare their actual statements in \cref{sec:related}.
+
+\subsection{A small obstruction and the proof strategy}
+In the following example, $\B{k}{L}{R}$ and $\R{k}{L}{R}$ denote black and red nodes with key $k$ and ordered children $L,R$; $\NIL$ is the empty tree.
+
+\begin{proposition}[A minimal coloring obstruction]\label{prop:three}
+The all-black three-node tree
+\[
+\B{2}{\B{1}{\NIL}{\NIL}}{\B{3}{\NIL}{\NIL}}
+\]
+is legal and is not reachable from the empty tree by fresh CLRS insertions alone. It is reachable by the sequence $\Ins(2),\Ins(1),\Ins(3),\Ins(4),\Del(4)$.
+\end{proposition}
+\begin{proof}
+An insertion-only sequence ending with exactly these keys contains each once and no other key. If $2$ is inserted first, the other two become red children of a black parent. If an extreme key is inserted first and the middle key last, the third insertion triggers the triangle and line cases; if the middle key is inserted second, the third insertion triggers the line case. Both produce a black median root with two red children. These cases cover all six orders. For the displayed sequence with key $4$, the fourth insertion encounters a red parent $3$ and a red uncle $1$. It makes both children black and leaves the root black; the new node $4$ is a red leaf. Deleting this leaf leaves precisely the desired all-black tree. Nonempty legal trees with at most two nodes have either a single black root or a black root with one red child, and are directly insertion-reachable; the empty tree is reached by the empty program. This establishes minimality of the obstruction.
+\end{proof}
+\input{figures}
+
+The example isolates two separate requirements: insertion must create a desired color change, and deletion must remove its temporary cause without undoing that change. A shape construction alone supplies neither a prescribed final coloring nor such a cleanup argument. Our proof develops a restricted local recoloring that meets both requirements, and then arranges that only this restricted operation is needed.
+
+The global argument is strong induction on the target's node count. We choose a legal tree $T^-$ with one fewer node by deleting a specified target leaf. We then construct $T^-$ recursively and append a program that restores $T$ exactly. The pruning deletion selects the predecessor; it is not executed in the forward construction from the empty tree. A red target leaf is restored by one insertion. Otherwise, a deepest red node has all-black descendants, or the entire target is all black. These alternatives expose a perfect all-black region in which deleting the leftmost black leaf has a controlled effect on a single ancestor path. The coverage argument in \cref{lem:coverage} makes this reduction exhaustive.
+
+Restoring the missing key is only the first step. Its ordinary insertion does not reverse the color changes made by deletion. The required additional ability is to change a black node with two red children into a red node with two black children while retaining four specified all-black grandchild subtrees. Under a black external parent this change preserves local black-height. At the global root, CLRS final root blackening keeps that root black instead. Applying the appropriate version from the bottom of the pruning path upward repairs one level at a time; the completed program recovers every original key, color, and child relation (\cref{lem:prunerestore}).
+
+To implement that ability, we grow a temporary region inside the rightmost grandchild's search interval. Its last insertion is arranged to present a red parent and a red uncle at precisely the node to be repaired. Ordinary insertion fixup then makes the desired color change. The technical difficulty is to delete the enlarged region while recovering its original grandchild literally. The insertion constructions of \cref{lem:ab} control a specified internal state of the last insertion; decreasing-key auxiliary deletion provides the exact recovery. \Cref{lem:recolor} combines these two capabilities into a program of complete standard updates. The auxiliary shapes and the cleanup invariant are introduced where these tasks arise, rather than being additional primitives of the model.
+
+We assume familiarity with binary search trees, rotations, and the usual red--black invariants. \Cref{sec:model} fixes our equality, black-height, and operation conventions and derives the local tasks from target restoration; \cref{sec:aux} constructs and proves the local capability; \cref{sec:reach} uses it in the induction; and \cref{sec:quant} accounts for that same witnessing program.
+
+\section{Preliminaries and the Update Model}\label{sec:model}
+Exact restoration requires us to distinguish equality of trees from equality of shapes, and a legal subtree from a legal whole tree. We fix these conventions first. Contexts then express the requirement that a local program preserve every ancestor and every off-path subtree.
+\begin{definition}[Trees and equality]\label{def:tree}
+A finite tree value $T$ is generated inductively by $\NIL$ and $\mathsf N_c(k;L,R)$, where $L,R$ are tree values, $k\in\mathbb Q$, and $c\in\{\mathrm B,\mathrm R\}$. We abbreviate the two nonempty forms by $\B{k}{L}{R}$ and $\R{k}{L}{R}$. Its node count $|T|$ counts nonempty nodes, and $\keys(T)$ is its finite set of keys. For other typed arguments, $|K|$ denotes the length of a finite list $K$, and $|A|$ the cardinality of a finite set $A$. A strict search tree satisfies $x<k$ for every $x\in\keys(L)$ and $k<y$ for every $y\in\keys(R)$, recursively. Write $\BST(T)$ for this strict-search-tree predicate. Equality of trees is equality of these constructors and all their fields, not merely an isomorphism or equality of key sets.
+\end{definition}
+
+\begin{definition}[Local and global red--black validity]\label{def:rb}
+Define \emph{black-balancedness} and black-height simultaneously by structural recursion. The tree $\NIL$ is black-balanced with $\bh(\NIL)=0$. A nonempty node is black-balanced exactly when both children are black-balanced with equal black-height $h\in\mathbb N$; its black-height is then $h+1$ for a black root and $h$ for a red root. Thus $\bh$ is used only on black-balanced tree values. A locally valid red--black search tree is black-balanced, satisfies $\BST$, and has black children at every red node. The root of $\NIL$ is regarded as black. A globally legal tree is locally valid and has a black root.
+\end{definition}
+Our black-height includes a black nonempty root and excludes $\NIL$. This differs by conventions from some cited definitions. We use our convention consistently in all formulas. Within strict search trees, node labels identify nodes by their distinct keys; no assertion about preservation of physical memory addresses is needed.
+
+For finite key sets $A,B\subseteq\mathbb Q$ and $k\in\mathbb Q$, $A<k$ means $a<k$ for every $a\in A$, $k<A$ means $k<a$ for every $a\in A$, and $A<B$ means $a<b$ for every $a\in A,b\in B$. These conditions are vacuous when an involved quantified set is empty. Chains abbreviate the stated adjacent relations; strict search order also constrains the nonempty node keys themselves. Heights and sequence indices below are nonnegative integers in their stated ranges. A black-height attached to a fixup description refers to its ordinary black-balanced subtree; an additional black unit is separate state information, not part of the tree's color type.
+
+A recoloring that works in isolation can fail inside a larger tree if repair reaches a red parent or if a temporary key searches into a different branch. The next definition records both the surrounding tree and the interval of keys whose searches enter the chosen subtree.
+
+\begin{definition}[Context and search interval]\label{def:context}
+A context $C$ is a finite colored rational-keyed ordered tree with exactly one designated subtree position replaced by a hole. Its ordered ancestor frames specify the hole's left/right position, every ancestor key and color, and every off-path subtree. Write $C[S]$ for filling that fixed hole with the tree value $S$. A \emph{located configuration} consists of a specified whole tree $W$, this context $C$, and $S$, with the literal equality $W=C[S]$; the position is part of the data, even when several equal-shaped subtrees occur in $W$.
+
+The search interval $J_C=(\ell_C,u_C)$ is defined by taking $\ell_C$ to be the maximum of the keys of ancestors whose right branch contains the hole (or $-\infty$ if there are none), and $u_C$ the minimum of the keys of ancestors whose left branch contains it (or $+\infty$ if there are none). Endpoints lie in $\mathbb Q\cup\{-\infty,+\infty\}$. Whenever $W=C[S]$ is a strict search tree, $J_C$ is nonempty and $\keys(S)\subseteq J_C$. This key-set inclusion alone is not a definition of the location, especially when $S=\NIL$. For a hole at the global root, $C$ is the empty context and $J_C=(-\infty,+\infty)$.
+
+A replacement tree $S'$ is \emph{root-color compatible} with $C$ if its root is black when the hole is global or has a red parent; under a black parent either root color is permitted. This is only a color condition. A locally valid replacement at a nonglobal hole must also have the original black-height and fit $J_C$ to preserve whole-tree legality.
+\end{definition}
+
+A transformation is local to $C$ when its claimed endpoint is $C[S']$ with exactly the same context. Search starts at the global root; locality refers to the structural and fixup effects, not to omitting that search. Intermediate fixup states can violate an ordinary red--black condition: insertion can contain one red--red conflict, and deletion can carry one black-height deficit. Complete-operation endpoints in our construction are globally legal.
+
+\begin{definition}[Allowed updates and boundary runs]\label{def:run}
+An insertion is the standard CLRS bottom-up insertion of a key absent from the current tree: search for its $\NIL$ position, place a red node, run insertion fixup, and blacken the global root. A deletion searches for an existing key and follows the standard CLRS removal and bottom-up deletion fixup, blackening a red replacement when necessary. For a program $\sigma=(o_1,\ldots,o_L)$ of length $L\in\mathbb N$, a run is a sequence $T_0,\ldots,T_L$ in which $o_i$ is executed completely from $T_{i-1}$ to $T_i$ for every $1\le i\le L$. We write $\sigma:T_0\longrightarrow T_L$; the empty program has $L=0$ and leaves its input unchanged. The trees $T_i$ are the \emph{operation endpoints}, or complete-operation boundary states, including $T_0$.
+\end{definition}
+
+\paragraph{Internal states and local events.}
+An internal CLRS execution state records the current whole tree, the active focus (including the side of an empty child), the repair stage, and, in deletion, any additional black unit. A completed-operation trace includes all its internal steps through final root blackening. An \emph{insertion interface state} at a chosen context is an internal state in which the active focus is the red root of the subtree at its hole, just before fixup examines the external parent, or finishes the global-root case. It is distinct from an operation endpoint; the same insertion must still execute its normal continuation. A \emph{deletion crossing event} at a specified parent key and child side is an internal fixup state in which that child is the black or empty focus carrying one extra black unit, and the next sibling case uses that parent. Blackening a red replacement is not such an event. In auxiliary cleanup the specified side is the right child. Only operation endpoints are used for the peaks in \cref{sec:quant}.
+
+\paragraph{Node origins and annotated runs.}
+Within a strict search tree used in a run, a node is identified by its distinct key. Across updates, its origin is either a specified input node or its particular insertion occurrence. Reusing a rational key after deletion creates a different occurrence. A designation as retained or temporary is supplied by the selected construction and its origin record, not inferred from the current shape or from membership outside the final key set. An insertion occurrence designated to remain in the selected target is called permanent. An \emph{auxiliary batch} is a contiguous insertion phase followed by deletions paired with precisely those insertion occurrences. In the serial batch decompositions used below, batches do not overlap and each finishes before another begins. An \emph{annotated run} $\mathcal W=(\sigma,(T_i)_{i=0}^L,\eta)$ consists of a complete-operation run together with its chosen origin, batch, and insertion--deletion pairing data $\eta$. An already present auxiliary node in a local input carries the earlier origin designation supplied with that marked input. The numerical functions of annotated runs are defined in \cref{def:counts,def:peaks}.
+
+Validity of the annotation $\eta$ means that insertion and deletion events are identified by their operation positions, each insertion creates a fresh origin, and each deletion records the live origin it removes, in agreement with the actual run. Every temporary insertion event is paired with exactly one later deletion of that same origin in its batch; no deletion is paired with two insertions. Rotations and color changes preserve origins, and reusing a rational key after deletion creates a new origin. Local input markings inherit the previously assigned origins.
+
+All deletions used below remove an existing node with at most one nonempty child. They do not require the two-child successor branch. Specifying this subcase does not add an alternative deletion algorithm: the ordinary CLRS branch applies. In auxiliary cleanup, a deleted node is maximal only within the auxiliary subtree; other keys elsewhere in the global tree may be larger.
+
+We recall only the local fixup actions used in the construction. Insertion with a black parent stops. A red parent with a red uncle makes both black, makes the grandparent red, and continues from that grandparent. In a right--right red conflict with a black uncle, it blackens the parent, reddens the grandparent, and left-rotates at the grandparent; the mirror is symmetric. These are the usual uncle-red and line cases. The triangle case is used only in the small example above.
+
+For deletion, regard the focus $x$ as carrying one additional black unit. If $x$ is red, blackening it absorbs the unit; if it is the root, the unit can be discarded. Otherwise the following actions apply, with mirror images when $x$ is a right child. For a left focus: a red right sibling is blackened, the parent is reddened, and the parent is left-rotated; a black sibling with two black children is reddened and the unit moves to the parent. The near-red and far-red cases complete the standard algorithm when the sibling has a red child. They may occur inside the auxiliary tree, but the explicitly analyzed boundary transitions below require only the red-sibling and two-black-children cases. We use the classical correctness and termination of CLRS fixup as background \cite[Sections~13.3--13.4]{clrs2009}; our lemmas prove its particular behavior on the constructed configurations, not a new general correctness theorem.
+
+\begin{lemma}[Local effects and search]\label{lem:local}
+Fix a globally legal located input $W=C[S]$. For a fresh insertion key $k\in J_C$, global search reaches the chosen hole before comparing keys inside it. If insertion fixup terminates at or below that hole's root, with the resulting root color compatible with $C$ as in \cref{def:context}, the completed endpoint is $C[S']$ for its resulting subtree $S'$. For deletion of a key maximal in the specified $S$, the removed node has no right child; until genuine repair uses its external parent, removal and fixup leave the external context unchanged. An effect-free assignment of a fixup variable to the already black global root is not an external tree modification.
+\end{lemma}
+\begin{proof}
+Each strict ancestor comparison is fixed by membership in $J_C$. The removal of a node without a right child replaces it by its left child and changes no key at another node. A rotation changes the rotated root, its child, and their incident local links; the link from the enclosing context is merely updated to the new subtree root. Recoloring changes only the mentioned node fields. Thus steps whose parent and rotated root remain inside the hole affect only its subtree. If fixup stops before using an external parent, no external node or off-path subtree is modified. Global root blackening affects the hole only when the hole is itself the root, or is already redundant at the global black root.
+\end{proof}
+
+\phantomsection\label{des:route-status}
+We next derive the local tasks needed for the prune--restore induction, then construct and verify programs that meet them.
+
+\input{design-global}
+\input{design-recolor-interface}
+\input{design-cleanup}
+
+\input{constructions}
+\input{reachability}
+\input{quantitative}
+\input{verification}
+
+\section*{Declaration of AI Assistance}
+Generative AI tools, including OpenAI's ChatGPT and Codex, were used extensively during the development of this work. Their roles included exploring and evaluating mathematical constructions and proof strategies, assisting with Lean 4 formalization and debugging, conducting literature searches, and drafting and revising the manuscript.
+
+The author directed the research, evaluated and refined the mathematical arguments, and reviewed the AI-assisted outputs. The main formalized results are supported by the accompanying Lean 4 development, rather than by assertions generated by AI systems.
+
+The author takes full responsibility for the mathematical claims, originality, and contents of this paper.
+
+\bibliographystyle{plainnat}
+\begingroup\small\raggedright
+\bibliography{references}
+\endgroup
+\end{document}

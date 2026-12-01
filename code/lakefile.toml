@@ -1,0 +1,6 @@
+name = "red_black_rat"
+version = "0.1.0"
+defaultTargets = ["RedBlackRat"]
+
+[[lean_lib]]
+name = "RedBlackRat"

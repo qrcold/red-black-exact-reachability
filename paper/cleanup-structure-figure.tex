@@ -1,0 +1,88 @@
+\begin{figure}[p]
+\centering
+\begingroup\small
+\begin{tikzpicture}[x=.88cm,y=.68cm,
+  base/.style={draw,minimum size=6.5mm,inner sep=.5pt,font=\scriptsize},
+  coreB/.style={base,circle,double,double distance=.5pt,fill=black,text=white},
+  coreR/.style={base,circle,double,double distance=.5pt,fill=white,text=black},
+  tempB/.style={base,rectangle,rounded corners=1pt,fill=black,text=white},
+  tempR/.style={base,rectangle,rounded corners=1pt,fill=white,text=black},
+  contextB/.style={base,circle,fill=black,text=white},
+  flow/.style={-{Stealth[length=2mm]},semithick}]
+\begin{scope}[shift={(0,0)}]
+\node[anchor=south,align=center,text width=6.1cm,font=\small\bfseries] at (-1,.75) {(a) Input $W_0=C[S_0]$: boundary};
+\foreach \nid/\nkey/\ncolor/\nstyle/\nx/\ny in {ctx0/0/B/contextB/-1.2/0,ctxL/-2/B/contextB/-3/-1,ctxLL/-3/B/contextB/-3.7/-2,ctxLR/-1/B/contextB/-2.3/-2,n4/4/R/tempR/0/-1,n2/2/B/coreB/-1.1/-2,n1/1/B/coreB/-1.6500000000000001/-3,n3/3/B/coreB/-0.55/-3,n6/6/B/tempB/1.1/-2,n5/5/B/tempB/0.55/-3,n7/7/B/tempB/1.6500000000000001/-3}{
+  \node[\nstyle] (a-\nid) at (\nx,\ny) {$\nkey_{\mathrm{\ncolor}}$};}
+\foreach \from/\to in {ctx0/ctxL,ctxL/ctxLL,ctxL/ctxLR,ctx0/n4,n4/n2,n2/n1,n2/n3,n4/n6,n6/n5,n6/n7}\draw (a-\from)--(a-\to);
+\node[anchor=north,align=center,text width=6.1cm,font=\footnotesize] at (-1,-4.05) {The same black-parent context $C$ is drawn in every panel.};
+\end{scope}
+\begin{scope}[shift={(8.4,0)}]
+\node[anchor=south,align=center,text width=6.1cm,font=\small\bfseries] at (-1,.75) {(b) During $\Del(7)$: first crossing};
+\foreach \nid/\nkey/\ncolor/\nstyle/\nx/\ny in {ctx0/0/B/contextB/-1.2/0,ctxL/-2/B/contextB/-3/-1,ctxLL/-3/B/contextB/-3.7/-2,ctxLR/-1/B/contextB/-2.3/-2,n4/4/R/tempR/0/-1,n2/2/B/coreB/-1.1/-2,n1/1/B/coreB/-1.6500000000000001/-3,n3/3/B/coreB/-0.55/-3,n6/6/B/tempB/1.1/-2,n5/5/R/tempR/0.55/-3}{
+  \node[\nstyle] (b-\nid) at (\nx,\ny) {$\nkey_{\mathrm{\ncolor}}$};}
+\foreach \from/\to in {ctx0/ctxL,ctxL/ctxLL,ctxL/ctxLR,ctx0/n4,n4/n2,n2/n1,n2/n3,n4/n6,n6/n5}\draw (b-\from)--(b-\to);
+\node[draw,circle,inner sep=1pt,font=\scriptsize] at (2.05,-1.8) {$+$};
+\draw[-{Stealth[length=1.2mm]},thin] (1.85,-1.85)--(1.47,-1.98);
+\node[anchor=north,align=center,text width=6.1cm,font=\footnotesize] at (-1,-4.05) {$7$ is removed and $5$ reddened inside the right region; the deficit reaches focus $6$.};
+\end{scope}
+\begin{scope}[shift={(8.4,-7.0)}]
+\node[anchor=south,align=center,text width=6.1cm,font=\small\bfseries] at (-1,.75) {(c) After $\Del(7)$: endpoint};
+\foreach \nid/\nkey/\ncolor/\nstyle/\nx/\ny in {ctx0/0/B/contextB/-1.2/0,ctxL/-2/B/contextB/-3/-1,ctxLL/-3/B/contextB/-3.7/-2,ctxLR/-1/B/contextB/-2.3/-2,n4/4/B/tempB/0/-1,n2/2/R/coreR/-1.1/-2,n1/1/B/coreB/-1.6500000000000001/-3,n3/3/B/coreB/-0.55/-3,n6/6/B/tempB/1.1/-2,n5/5/R/tempR/0.55/-3}{
+  \node[\nstyle] (c-\nid) at (\nx,\ny) {$\nkey_{\mathrm{\ncolor}}$};}
+\foreach \from/\to in {ctx0/ctxL,ctxL/ctxLL,ctxL/ctxLR,ctx0/n4,n4/n2,n2/n1,n2/n3,n4/n6,n6/n5}\draw (c-\from)--(c-\to);
+\node[anchor=north,align=center,text width=6.1cm,font=\footnotesize] at (-1,-4.05) {Crossing: $2$ red, $4$ black. The deficit is absorbed.};
+\end{scope}
+\begin{scope}[shift={(0,-7.0)}]
+\node[anchor=south,align=center,text width=6.1cm,font=\small\bfseries] at (-1,.75) {(d) After $\Del(6)$: endpoint};
+\foreach \nid/\nkey/\ncolor/\nstyle/\nx/\ny in {ctx0/0/B/contextB/-1.2/0,ctxL/-2/B/contextB/-3/-1,ctxLL/-3/B/contextB/-3.7/-2,ctxLR/-1/B/contextB/-2.3/-2,n4/4/B/tempB/0/-1,n2/2/R/coreR/-1.1/-2,n1/1/B/coreB/-1.6500000000000001/-3,n3/3/B/coreB/-0.55/-3,n5/5/B/tempB/1.1/-2}{
+  \node[\nstyle] (d-\nid) at (\nx,\ny) {$\nkey_{\mathrm{\ncolor}}$};}
+\foreach \from/\to in {ctx0/ctxL,ctxL/ctxLL,ctxL/ctxLR,ctx0/n4,n4/n2,n2/n1,n2/n3,n4/n5}\draw (d-\from)--(d-\to);
+\node[anchor=north,align=center,text width=6.1cm,font=\footnotesize] at (-1,-4.05) {$6$ is replaced by $5$, which is blackened. There is no crossing at $4$.};
+\end{scope}
+\begin{scope}[shift={(0,-14.0)}]
+\node[anchor=south,align=center,text width=6.1cm,font=\small\bfseries] at (-1,.75) {(e) During $\Del(5)$: red sibling};
+\foreach \nid/\nkey/\ncolor/\nstyle/\nx/\ny in {ctx0/0/B/contextB/-1.2/0,ctxL/-2/B/contextB/-3/-1,ctxLL/-3/B/contextB/-3.7/-2,ctxLR/-1/B/contextB/-2.3/-2,n4/4/B/tempB/0/-1,n2/2/R/coreR/-1.1/-2,n1/1/B/coreB/-1.6500000000000001/-3,n3/3/B/coreB/-0.55/-3}{
+  \node[\nstyle] (e-\nid) at (\nx,\ny) {$\nkey_{\mathrm{\ncolor}}$};}
+\foreach \from/\to in {ctx0/ctxL,ctxL/ctxLL,ctxL/ctxLR,ctx0/n4,n4/n2,n2/n1,n2/n3}\draw (e-\from)--(e-\to);
+\node[font=\scriptsize,inner sep=1pt] (e-nil) at (1.1,-2) {$\NIL^+$};
+\draw (e-n4)--(e-nil);
+\node[anchor=north,align=center,text width=6.1cm,font=\footnotesize] at (-1,-4.05) {$5$ is removed. The right $\NIL$ carries the extra black unit; sibling $2$ is red.};
+\end{scope}
+\begin{scope}[shift={(8.4,-14.0)}]
+\node[anchor=south,align=center,text width=6.1cm,font=\small\bfseries] at (-1,.75) {(f) Right rotation: still internal};
+\foreach \nid/\nkey/\ncolor/\nstyle/\nx/\ny in {ctx0/0/B/contextB/-1.2/0,ctxL/-2/B/contextB/-3/-1,ctxLL/-3/B/contextB/-3.7/-2,ctxLR/-1/B/contextB/-2.3/-2,n2/2/B/coreB/0/-1,n1/1/B/coreB/-1.1/-2,n4/4/R/tempR/1.1/-2,n3/3/B/coreB/0.55/-3}{
+  \node[\nstyle] (f-\nid) at (\nx,\ny) {$\nkey_{\mathrm{\ncolor}}$};}
+\foreach \from/\to in {ctx0/ctxL,ctxL/ctxLL,ctxL/ctxLR,ctx0/n2,n2/n1,n2/n4,n4/n3}\draw (f-\from)--(f-\to);
+\node[font=\scriptsize,inner sep=1pt] (f-nil) at (1.65,-3) {$\NIL^+$};
+\draw (f-n4)--(f-nil);
+\node[anchor=north,align=center,text width=6.1cm,font=\footnotesize] at (-1,-4.05) {$2$ is black, $4$ red, and $3$ the new black sibling. The deficit is still present.};
+\end{scope}
+\begin{scope}[shift={(8.4,-21.0)}]
+\node[anchor=south,align=center,text width=6.1cm,font=\small\bfseries] at (-1,.75) {(g) After $\Del(5)$: endpoint};
+\foreach \nid/\nkey/\ncolor/\nstyle/\nx/\ny in {ctx0/0/B/contextB/-1.2/0,ctxL/-2/B/contextB/-3/-1,ctxLL/-3/B/contextB/-3.7/-2,ctxLR/-1/B/contextB/-2.3/-2,n2/2/B/coreB/0/-1,n1/1/B/coreB/-1.1/-2,n4/4/B/tempB/1.1/-2,n3/3/R/coreR/0.55/-3}{
+  \node[\nstyle] (g-\nid) at (\nx,\ny) {$\nkey_{\mathrm{\ncolor}}$};}
+\foreach \from/\to in {ctx0/ctxL,ctxL/ctxLL,ctxL/ctxLR,ctx0/n2,n2/n1,n2/n4,n4/n3}\draw (g-\from)--(g-\to);
+\node[font=\scriptsize,inner sep=1pt] (g-nil) at (1.65,-3) {$\NIL$};
+\draw (g-n4)--(g-nil);
+\draw[densely dashed,rounded corners=2pt] (.1,-1.5) rectangle (2.15,-3.5);
+\node[anchor=north,align=center,text width=6.1cm,font=\footnotesize] at (-1,-4.05) {$3$ is reddened and $4$ blackened. Dashed box: the height-one remaining problem.};
+\end{scope}
+\begin{scope}[shift={(0,-21.0)}]
+\node[anchor=south,align=center,text width=6.1cm,font=\small\bfseries] at (-1,.75) {(h) After $\Del(4)$: endpoint $C[E]$};
+\foreach \nid/\nkey/\ncolor/\nstyle/\nx/\ny in {ctx0/0/B/contextB/-1.2/0,ctxL/-2/B/contextB/-3/-1,ctxLL/-3/B/contextB/-3.7/-2,ctxLR/-1/B/contextB/-2.3/-2,n2/2/B/coreB/0/-1,n1/1/B/coreB/-1.1/-2,n3/3/B/coreB/1.1/-2}{
+  \node[\nstyle] (h-\nid) at (\nx,\ny) {$\nkey_{\mathrm{\ncolor}}$};}
+\foreach \from/\to in {ctx0/ctxL,ctxL/ctxLL,ctxL/ctxLR,ctx0/n2,n2/n1,n2/n3}\draw (h-\from)--(h-\to);
+\node[anchor=north,align=center,text width=6.1cm,font=\footnotesize] at (-1,-4.05) {$4$ is removed; $3$ is promoted and blackened. The literal core $E$ is restored.};
+\end{scope}
+\draw[flow] (2.55,-2)--(4.1,-2);
+\draw[flow] (10.4,-2.6)--(11.2,-2.6)--(11.2,-8.6)--(10.4,-8.6);
+\draw[flow] (4.1,-9.0)--(2.55,-9.0);
+\draw[flow] (-4.1,-8.6)--(-4.8,-8.6)--(-4.8,-15.6)--(-4.1,-15.6);
+\draw[flow] (2.55,-16.0)--node[above,align=center,text width=1.4cm,font=\scriptsize] {right-rotate\\at $4$} (4.1,-16.0);
+\draw[flow] (10.4,-16.6)--(11.2,-16.6)--(11.2,-22.6)--(10.4,-22.6);
+\draw[flow] (4.1,-23.0)--(2.55,-23.0);
+\end{tikzpicture}
+\par\medskip\noindent\footnotesize Double circles: original core nodes $1,2,3$. Keyed squares: temporary nodes $4,5,6,7$. Single circles: unchanged context. Black fill means black; white fill means red, also recorded by the B/R subscripts. Unshown children are $\NIL$. The separate $+$ mark is one extra black unit at the indicated focus, not a node color.
+\endgroup
+\caption{Height-two cleanup in the fixed external context. Read (a)--(h) in alternating row directions. Panels (a), (c), (d), (g), (h) are complete-operation boundary states; (b), (e), (f) are internal deletion-fixup states. The right rotation in (f) restores the original root position while retaining the deficit. The next sibling case gives (g), whose dashed right region is the smaller residual problem; deleting its separator gives (h). Arrows within one deletion are repair steps, not extra complete updates.}\label{fig:cleanup-structures}
+\end{figure}

@@ -1,0 +1,95 @@
+\section{Formal Verification}\label{sec:formal}
+The accompanying \code{RedBlackRat} development formalizes the finite-tree model and the operation semantics used in this paper. It uses an inductive tree with rational keys and explicit color, left, and right fields. A zipper records a located focus together with its ancestor path, including the side of a $\NIL$ child. Small-step insertion and deletion relations specify search, removal or placement, fixup cases, and final root blackening. A completed trace has the specified starting state, a nonempty chain of genuine adjacent steps, and the required completed endpoint. A program run composes these traces.
+
+The final reachability relation dispatches directly on the operation tag: an insertion invokes the insertion trace relation and a deletion invokes the deletion trace relation. It is not parameterized by an abstract update interface. The endpoint is the complete tree constructor value $T$, rather than its key set, shape, or a quotient of its colorings. The A/B witnesses preserve the identified-core layouts; B additionally stores its insertion interface state inside the last complete insertion trace. The auxiliary-deletion witnesses retain complete deletion traces and certify that genuine deficit states stay within the chosen subtree boundary while the external context remains unchanged. Recolor combines those concrete witnesses and gives a literal endpoint formula.
+
+The node-count induction carries a single selected program together with its restoration recurrence and aligned reverse pruning history. Its bounded witness stores the actual insertion and deletion counts, temporary creation count, and both peak certificates for that same program. The history alignment prevents substituting a cost recurrence from an unrelated restoration witness. The central existence theorem is \code{reachableAll_quantitative_history}; \code{reachableAll} and the separate bound theorems are projections or consequences of this stronger witness.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}p{.30\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Paper result & Formal location and declaration\\
+\midrule
+\Cref{lem:supply} & \code{Construction/Specs.lean}: \code{rightAuxSupply_exists}\\
+\Cref{lem:ab} & \code{Construction/ABSpec.lean}: \code{aStatement_correct}, \code{bStatement_correct}\\
+\Cref{lem:deleteaux} & \code{Construction/DeleteAuxSpec.lean}: \code{DeleteAuxInput.exists_witness}\\
+\Cref{lem:recolor} & \code{Construction/RecolorSpec.lean}: \code{RecolorInput.exists_witness}\\
+\Cref{lem:prunerestore,lem:coverage} & \code{Construction/PruneRestoreSpec.lean}, \code{Construction/PruneCoverage.lean}\\
+\Cref{thm:exact,thm:quant} & \code{Construction/Reachability.lean}:\newline \code{reachableAll_quantitative_history}\\
+\Cref{lem:recolor-cost} & \code{Construction/BoundaryPeak.lean},\newline \code{Construction/AuxLive.lean}\\
+\Cref{lem:localcost,prop:tight} & \code{Construction/PruneRestoreSpec.lean}, \code{Construction/Reachability.lean}\\
+\bottomrule
+\end{tabularx}
+\caption{Main proof correspondence. Paths are relative to \code{RedBlackRat/} in the verified source snapshot. Some paper statements are consequences of the listed declarations rather than individual exported theorems.}\label{tab:formal}
+\end{table}
+
+The formal results in \cref{tab:formal} were checked with Lean~4.34.0 using only the Lean standard library. The verified source snapshot is identified by commit
+\begin{center}
+\texttt{1ac15ae14c16c89a4056dda54af9564b921ea0d2}.
+\end{center}
+A clean build of this snapshot completed \code{lake build} successfully.
+
+The main theorem dependencies are confined to the standard Lean principles \code{propext}, \code{Classical.choice}, and \code{Quot.sound}. The verified snapshot contains no custom project axioms or admitted proof obligations. Kernel checking establishes theorem derivations for the specified relations. Their correspondence to textbook CLRS rules requires a separate semantic argument; the development does not claim a refinement theorem for a particular pointer-based library or a compiled imperative implementation.
+
+The specialized black-leaf and maximal-subtree deletion traces needed by this construction are verified. The classical general correctness of CLRS updates is background for the mathematical presentation, not a contribution claimed here.
+
+\input{related}
+
+\section{Conclusion}\label{sec:conclusion}
+A prescribed finite rational-keyed red--black search tree can be reached exactly by standard CLRS insertion and deletion. The construction separates two obligations: ordinary insertion fixup creates a required local coloring, and ordered auxiliary deletion restores the literal original subtrees. A one-node prune--restore induction then supplies exact global reachability with complete cleanup.
+
+For a target $T$ of size $n=|T|$, take all counts and peaks from its selected annotated run $\mathcal W$ as in \cref{def:counts,def:peaks}. Its program has the exact accounting identity $L=n+2A$, with $n+A$ insertions and $A$ deletions, a quadratic complete-update bound, and linear operation-boundary node and temporary peaks. All these claims share one formal witness. The mathematical proofs require no reference to Lean tactics, while the formal development supplies an independent check of the detailed trace composition and arithmetic. The relationship to earlier shape constructions is precise: prescribed coloring requires an additional dynamic argument. Optimal sequence length and bit-level resource analysis remain separate questions.
+
+\appendix
+\section{Local Fixup Certificates}\label{app:cases}
+This appendix records the concrete CLRS actions used at controlled insertion interface states and deletion crossing events. It is a compact verification aid for the proofs above; it does not supply a general proof of deletion correctness. Only the subscripts on the node constructors $\mathsf B$ and $\mathsf R$ denote keys. The indices $h,k$ denote heights and $i$ indexes bound tree instances; these are not node keys. The colors and ordered child links in each line determine the complete local action.
+
+\subsection{Insertion interface states}
+Fix an admissible B invocation of \cref{lem:ab} with $h\in\mathbb N$, $h>0$, a globally legal input $W=C[S]$, and its fixed context $C$. Write $S=\B{v}{X_1}{\R{r}{X_2}{V}}$, where $v,r\in\mathbb Q$, $X_1,X_2\in\E_{h-1}$, and $V\in\U_{h-1}$. In the first recursive call, let $X_3=\operatorname{core}(V)$, and let $w\in\mathbb Q$ and $V'\in\U_{h-1}$ be its interface key and remaining auxiliary tree. The input to the first local line case is
+\[
+\B{v}{X_1}{\R{r}{X_2}{\R{w}{X_3}{V'}}}.
+\]
+The uncle $X_1$ has a black root. With current focus $w$, parent $r$, and grandparent $v$, the right--right line case gives
+\[
+\B{r}{\R{v}{X_1}{X_2}}{\R{w}{X_3}{V'}}.
+\]
+This is one left rotation and the assignments $r:\mathrm R\to\mathrm B$, $v:\mathrm B\to\mathrm R$. The right child $w$ stays red. The CLRS line case terminates further insertion repair, so this local black root protects its external context.
+
+For the second recursive call, set $X_4=\operatorname{core}(V')$ and let $w'\in\mathbb Q$ and $V''\in\U_{h-1}$ be its interface key and auxiliary tree. Its insertion interface state has replaced $V'$ by $\R{w'}{X_4}{V''}$. The input is
+\[
+\B{r}{\R{v}{X_1}{X_2}}{\R{w}{X_3}{\R{w'}{X_4}{V''}}}.
+\]
+The parent $w$ and uncle $v$ are red. The uncle-red assignments make $v,w$ black and $r$ red, with current focus moved to $r$. No rotation is made. The result is exactly \cref{eq:b-second}. At this point it is necessary to inspect the external parent rather than to declare the insertion complete unconditionally.
+
+Now fix an invocation of Recolor in \cref{lem:recolor}, with its bound $C,q,a,b,X_1,X_2,X_3,X_4$; these names are local to this invocation. Its external inspection sees red parent $b$ and red uncle $a$ at black grandparent $q$. It makes $a,b$ black, $q$ red, and moves the focus to $q$. A black parent stops repair; a global root receives final blackening. Consequently the completed endpoint is \cref{eq:recolor-expanded}. This explicitly identifies the ordinary fixup rule that performs the desired color change.
+
+\subsection{Deletion crossing events}
+For a right-child deficit, the sibling is on the left, so all rotations below are the right-child mirrors of the usual left-child pseudocode. Write $x^+$ for a black-rooted or empty locally valid tree value $x$ at the displayed focus position, together with one additional black unit. Expressions containing $x^+$ are state patterns: erasing the superscript gives the ordinary tree layout, while the superscript records the separate deficit at that position. It is not a tree color. In each row below the rational keys $z,c,d$ and concrete trees $E_L,E_R,D_L,D_R$ are rebound to the specified literal nodes and child trees of that row's instance of \cref{lem:deleteaux}; their color and height conditions are those stated in the row and that lemma. The final row instead refers to its indicated instance of \cref{lem:prunerestore}.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.26\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{.23\textwidth}@{}}
+\toprule
+Configuration & CLRS action & Reason repair stops or continues\\
+\midrule
+$\R{z}{\B{c}{E_L}{E_R}}{x^+}$, black roots at $E_L,E_R$ & Make $c$ red; move focus to $z$; blacken $z$ & Red $z$ absorbs the unit\\
+$\B{z}{\R{c}{E_L}{E_R}}{x^+}$ & Blacken $c$, redden $z$, right-rotate at $z$ & New sibling is the root of $E_R$\\
+After that rotation, $E_R=\B{d}{D_L}{D_R}$, both child roots black & Redden $d$; move focus to $z$; blacken $z$ & Red $z$ absorbs the unit\\
+$\B{z}{\R{c}{\NIL}{\NIL}}{\NIL}$; delete $z$ & Replace $z$ by $c$, then blacken $c$ & Single red replacement absorbs removed black unit\\
+Leftmost black-leaf prune in \cref{lem:prunerestore} & Redden each black sibling with black children; move focus upward & Ends at red top or global root\\
+\bottomrule
+\end{tabularx}
+\caption{The controlled deletion cases. Other standard cases may occur strictly inside the temporary right region before these deletion crossing events; they preserve its remaining key set and the fixup invariant.}\label{tab:deletecases}
+\end{table}
+
+In the initial cleanup configuration, neither the red-sibling case nor a red-nephew case is possible at the boundary: the sibling is the unchanged all-black core $E\in\E_h$. In the F recursion, the sibling is precisely the retained red core root; after the red-sibling rotation, its original right child is the specified $R\in\E_{k-1}$ in \cref{eq:f}, with $k\ge2$. Thus the two successive cases are forced. The inequality $k\ge2$ guarantees that this new sibling is nonempty. The $k=1$ configuration is instead handled by the terminal deletion of the single-child temporary root.
+
+Between successive deletion crossing events, fixup has its usual one-deficit invariant. Locality concerns the genuine deficit and actual tree changes: once an internal case has discharged the deficit, assigning the fixup variable to the global root only exits the loop, and blackening that already black root has no effect on the external context. A complete internal deletion preserves the original external context and the sibling core. The local black-height matching at that unchanged parent then requires the right-region height to stay positive until the next boundary. This is the finiteness argument used in \cref{lem:deleteaux}, and it avoids assuming an arbitrary shape for the evolving right region.
+
+\subsection{Search-interval checks under rotation}
+All displayed local trees have the same inorder key order before and after a rotation. For the first B insertion interface state, with the variables fixed above, the inorder key relations include
+\[
+\keys(X_1)<v<\keys(X_2)<r<\keys(X_3)<w<\keys(V').
+\]
+The actual strict-search-tree state also imposes $v<r<w$, including when an intervening $X_i$ is empty. The left rotation leaves this order unchanged and places the literal $X_1,X_2$ under $v$. The new supplies are above the entire current local key set and below the fixed upper context bound, so recursive rightmost searches remain in the intended hole. During cleanup, all temporary keys lie above the retained core; decreasing deletion therefore never selects a retained node. These order conditions account for actual BST search and for literal restoration, not only for unkeyed diagrams.

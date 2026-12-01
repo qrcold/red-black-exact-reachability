@@ -1,0 +1,278 @@
+{
+  "commit": "1ac15ae14c16c89a4056dda54af9564b921ea0d2",
+  "tree": "757479203160d99a89da6e1777366d4bba927c07",
+  "parent_commits": [],
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 7,
+      "sha256": "fde850d24186b6e99c8c0debd641fb3ab85198b109eb66f71a1fea02bd6ea1b3",
+      "git_blob": "01f8cdb637da2370fa79960e25efa59dd8cffd6d",
+      "included": false
+    },
+    {
+      "path": "Audit.lean",
+      "bytes": 12107,
+      "sha256": "719ebd7926d964b3ababd4b7ed47b212581ea48f27c1329c2fa35c5e25a0ec81",
+      "git_blob": "4f5d171a8a7008a49f7218ec5518d0c2313eb0fc",
+      "included": true
+    },
+    {
+      "path": "DeleteCorrect_WIP.patch",
+      "bytes": 66708,
+      "sha256": "ab1b05caff13e25197bdadddd639704ec6f8d1d2a6bac10b3f9d0db1f4b198ed",
+      "git_blob": "6ca4c3691e90378317383c514ac94c02e3f4bcb7",
+      "included": false
+    },
+    {
+      "path": "HANDOFF.md",
+      "bytes": 4639,
+      "sha256": "42d2f4ba560020ed7c56f3848b2ff531953c04aaabb78bedaaa230a79b141051",
+      "git_blob": "76ccd323867e669ac48d8c4df109e477d009e467",
+      "included": false
+    },
+    {
+      "path": "PROOF.md",
+      "bytes": 4400,
+      "sha256": "657b77598ff3753b24e6c2cb1856b3b68caa989d494b1e6996243c85a285c4bb",
+      "git_blob": "4690db8ec859197ee5b01d8847533896681c42f2",
+      "included": false
+    },
+    {
+      "path": "PROOF_OBLIGATIONS.md",
+      "bytes": 3151,
+      "sha256": "bb3df5cfc9c538414f9c88d0e1dd42e5357795e319faf50cb910823a6eddde19",
+      "git_blob": "9046ee3290549bdeaf498261ce0b4d3171fd1983",
+      "included": false
+    },
+    {
+      "path": "RedBlackRat.lean",
+      "bytes": 935,
+      "sha256": "ef27a4212c555dd608cce08f6396ccdc5f89214ffdb084b146f2c43fafb70786",
+      "git_blob": "1a5ceaf079130e8b517c5418fc10679d4dfa2e37",
+      "included": true
+    },
+    {
+      "path": "RedBlackRat/CLRS/Delete.lean",
+      "bytes": 10447,
+      "sha256": "4827a4b7f5b54f43c1dc0ca8489b4dc51b5b4b056f41ea8bc33daa91e29d48aa",
+      "git_blob": "fad38a9f57e5c665e348d6d6cada14cf1fa5cfbb",
+      "included": true
+    },
+    {
+      "path": "RedBlackRat/CLRS/DeleteCorrect.lean",
+      "bytes": 246492,
+      "sha256": "74f551e893622781f8a193fd4bc269ba8065edcdc8dc6864265906d3c6ca17af",
+      "git_blob": "b2b359ecee45b46cb5a38e520bf1c55a822eb8f9",
+      "included": true
+    },
+    {
+      "path": "RedBlackRat/CLRS/DeleteState.lean",
+      "bytes": 1320,
+      "sha256": "16a2b40bde57585b673a8f4d694b7e14da94d7f24c99437643879d8f013ddb59",
+      "git_blob": "0f5ac8d8eb9a27864e62192212cd4b48512af090",
+      "included": true
+    },
+    {
+      "path": "RedBlackRat/CLRS/DeleteStep.lean",
+      "bytes": 9940,
+      "sha256": "f675703007f27a07d7aaf44852fe8187e8d0c60d9aab50f5a52788b679440a79",
+      "git_blob": "7dc08c7f36b5bbdc7839e650ebec7dbfb5462897",
+      "included": true
+    },
+    {
+      "path": "RedBlackRat/CLRS/Insert.lean",
+      "bytes": 3166,
+      "sha256": "e877a08cf364e805468cc78c49505e437de05f16e5c587fa298f1e155b8ea7a2",
+      "git_blob": "fb9b6104e1dcb0814b5e99282267f3f5b380bad7",
+      "included": true
+    },
+    {
+      "path": "RedBlackRat/CLRS/InsertCorrect.lean",
+      "bytes": 83827,
+      "sha256": "db04e6fedfe8cf006291f8d64f24f8d79581e81944267bca817a9f95ef7e2aa3",
+      "git_blob": "d6b825ca094e4754408e6dea67b4d9af2e5e732d",
+      "included": true
+    },
+    {
+      "path": "RedBlackRat/CLRS/InsertState.lean",
+      "bytes": 783,
+      "sha256": "a4f38e22dfc9dcb44bc703b40cbf5629e39226d6daa312828943c9148bcc37a2",
+      "git_blob": "25a690c828692792638c7d391dcbd0d5c18005b5",
+      "included": true
+    },
+    {
+      "path": "RedBlackRat/CLRS/InsertStep.lean",
+      "bytes": 10497,
+      "sha256": "8003bc214ba1c2ebe9eea8c01dbcbc3e92c1e4d2acc3c74d913aa65afe26bfe8",
+      "git_blob": "1b78557b5600a5e4d1e8a86edc34d651dde7de32",
+      "included": true
+    },
+    {
+      "path": "RedBlackRat/CLRS/Rotate.lean",
+      "bytes": 3588,
+      "sha256": "d9f38b4e7e35b6a4ebcdbbfc4234b66312c7a03686e11d59f048145c3ec816ef",
+      "git_blob": "19533197ec6377b232c7bc00a0ef0dc0e77b72d9",
+      "included": true
+    },
+    {
+      "path": "RedBlackRat/Construction/ABSpec.lean",
+      "bytes": 88667,
+      "sha256": "496a694847a4df437608d0182ea79271c343e47344dbad7048d411f044621177",
+      "git_blob": "47d5a76e4caa7c4863a8dfc4be3c2c3e48a26ed9",
+      "included": true
+    },
+    {
+      "path": "RedBlackRat/Construction/ActiveComponents.lean",
+      "bytes": 37856,
+      "sha256": "07267a0f20693b7a7bd78ee19a68d199d92b80ad1ede7e2679d009550e48439d",
+      "git_blob": "d08c95f54d71b961fbcf5111afcc17be12d1def4",
+      "included": true
+    },
+    {
+      "path": "RedBlackRat/Construction/ActivePayments.lean",
+      "bytes": 66995,
+      "sha256": "70dbc94e1be8339ddff79ec52d493dd84b8aae6bf0d57ae4e4a3aa19a07b871d",
+      "git_blob": "c1502de35a1532a3d7e65f9c6e61efdef7498288",
+      "included": true
+    },
+    {
+      "path": "RedBlackRat/Construction/AuxLive.lean",
+      "bytes": 9858,
+      "sha256": "6a85f61832ebc88617d2d0bac5e28f0a58c4e473d82ab43c69fb87fefead301b",
+      "git_blob": "0f1df54893ef73d28771c3fa173924fbd7849332",
+      "included": true
+    },
+    {
+      "path": "RedBlackRat/Construction/BoundaryPeak.lean",
+      "bytes": 12410,
+      "sha256": "6c8f2ee1d69a942e59a41b901ae30103c951f7b5f15e054cc6a5458e55689a4f",
+      "git_blob": "ec447db59af31eb8b1a3347691e701bd71b97f63",
+      "included": true
+    },
+    {
+      "path": "RedBlackRat/Construction/DeleteAuxSpec.lean",
+      "bytes": 156000,
+      "sha256": "0fbc2272ff6eeb6d3e51ed42e9a2a64efaec2d53fb446a6f5d8bff4f651c9a12",
+      "git_blob": "cee2592090261400d94f513b69c8c71e6e91f606",
+      "included": true
+    },
+    {
+      "path": "RedBlackRat/Construction/GenuineRunSpec.lean",
+      "bytes": 1977,
+      "sha256": "aea2d97c4a1352519c2b040e84d6333970f15011adc2856e341db2084289f506",
+      "git_blob": "32d42512bd57b7e9284b93af872f44ddf12732bf",
+      "included": true
+    },
+    {
+      "path": "RedBlackRat/Construction/PruneChain.lean",
+      "bytes": 25829,
+      "sha256": "4f1d5c67247f1f5f53658a722937c45a87d4091f20b5e2cdd31d70320475acfb",
+      "git_blob": "5b281ab5126b11b4804ec9747852a1121cdffdf3",
+      "included": true
+    },
+    {
+      "path": "RedBlackRat/Construction/PruneCoverage.lean",
+      "bytes": 54157,
+      "sha256": "8d4209667fdffaf49e4685c16adb1746a3e50258eae528e3056a22e06c2691ab",
+      "git_blob": "3048b419155ebe6f33c302b7f652babf7d72307a",
+      "included": true
+    },
+    {
+      "path": "RedBlackRat/Construction/PruneRestoreSpec.lean",
+      "bytes": 105122,
+      "sha256": "6254df421e3bdb3fe298c1b4c265a1b9c73bd7593a7c0624c646dc1d2ae7e043",
+      "git_blob": "af33891f97c7292f3e487aecc6abcde3d93e3231",
+      "included": true
+    },
+    {
+      "path": "RedBlackRat/Construction/Reachability.lean",
+      "bytes": 47095,
+      "sha256": "c9169ea81d6b1a086dd8399f522bfd2fdf0013b86f1c8da4b881a7570f2729e1",
+      "git_blob": "e4c469ea0b02d5dd3a2c102abaea2b3810f655f9",
+      "included": true
+    },
+    {
+      "path": "RedBlackRat/Construction/RecolorSpec.lean",
+      "bytes": 26470,
+      "sha256": "bb4fe1c1bb47dee471c0c890de34cc1aea3c2b5f943188d06e306299a47f9cc3",
+      "git_blob": "3e34efcd1511398814f509bba22ab37a01078e2c",
+      "included": true
+    },
+    {
+      "path": "RedBlackRat/Construction/Specs.lean",
+      "bytes": 12468,
+      "sha256": "784516813194333638fd791315124532e462ee642a84e00e3bebd34914bf4904",
+      "git_blob": "40201652c800d6dbbddd20f1e1989bb556cebbd5",
+      "included": true
+    },
+    {
+      "path": "RedBlackRat/Context.lean",
+      "bytes": 18138,
+      "sha256": "6cb57f257e27e8d3a95c97a81a537d14e726a91ca20baad4db095dce544d090b",
+      "git_blob": "8c5a02657c1c394bd00bf17abc200c1f4b57b2a5",
+      "included": true
+    },
+    {
+      "path": "RedBlackRat/Core.lean",
+      "bytes": 3759,
+      "sha256": "bf6f09d21fa06e2b2045f28e77f4214ac82ca690aa21f9906cd55b55db5b0143",
+      "git_blob": "44888cea8975cf632854df4e4835295b88e5c448",
+      "included": true
+    },
+    {
+      "path": "RedBlackRat/DenseKeys.lean",
+      "bytes": 5149,
+      "sha256": "d72d4a4361032a1a981bb74f4ee3287985bb7518cd78b0820d99ce4c2f8afe27",
+      "git_blob": "93e518c44c0f89c1d6a6ad3ae234c217c90eac0f",
+      "included": true
+    },
+    {
+      "path": "RedBlackRat/RBProps.lean",
+      "bytes": 3065,
+      "sha256": "e0a80ed624d325e291585c2e1e5a3244d11b12721359a008f18b0574acce1889",
+      "git_blob": "ee126124bb5ccd27d11272ed72d64caa3f28993b",
+      "included": true
+    },
+    {
+      "path": "RedBlackRat/Shapes.lean",
+      "bytes": 4190,
+      "sha256": "3dee60c058b866afc82279d112ee3aa9d8c1e5075cbadc6aea125c1ff77a2f3f",
+      "git_blob": "cb9f36444d49ce916980ce9d506e255e653ae76e",
+      "included": true
+    },
+    {
+      "path": "lake-manifest.json",
+      "bytes": 145,
+      "sha256": "20d8c7dd51c7b6383eefae415ce31205da941cf16a78c61d57df512777fbfc57",
+      "git_blob": "0a65cb8ac97bf53470716c1384c364c822470fa5",
+      "included": true
+    },
+    {
+      "path": "lakefile.toml",
+      "bytes": 109,
+      "sha256": "295d447b8575b7662b0352cbeab1f9276f4086b0bb51ed0df1c4c0527e72276b",
+      "git_blob": "18f313dd9c0dd0dfb8e64bbd97efc20be15d7a34",
+      "included": true
+    },
+    {
+      "path": "lean-toolchain",
+      "bytes": 25,
+      "sha256": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+      "git_blob": "12359f928f18e4a89ebd1444a0310b025931b17d",
+      "included": true
+    },
+    {
+      "path": "original_proof.md",
+      "bytes": 31982,
+      "sha256": "6dd036568de6421eb994f1c884e26e7abb9aa24c460f440a61f11c0fe33fe758",
+      "git_blob": "5636f26834a8a554bf2267360379da69df3908b4",
+      "included": false
+    }
+  ],
+  "included_file_representation": "Exact Git blob bytes",
+  "historical_archive_export": {
+    "sha256": "a3b7d2e432654aea4f6925b61ae2e292ad5ff8721371a9fa3c44ca476a0d4fb3",
+    "provenance_record": "legacy-export-blobs.json"
+  }
+}

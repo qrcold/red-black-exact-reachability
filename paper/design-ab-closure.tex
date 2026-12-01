@@ -1,0 +1,30 @@
+\paragraph{First phase: prepare the red uncle and finish the insertion.}\label{des:ci-phase-one}
+The definitions and \cref{alg:ab} now make the design calculation precise. Fix $h\in\mathbb N$ with $h\ge1$, under the globally legal input, supply, and marking conditions for B in the contract summary, and write its located input as
+\[
+S=\B{v}{X_1}{\R{r}{X_2}{V}}\in\U_h,
+\qquad E=\operatorname{core}(S)=\B{v}{X_1}{X_2}.
+\]
+The next lemma proves the smaller-height contracts by induction. To see how those contracts combine, provisionally use the B contract at height $h-1$ on $V$, with the lower half of the supply. It gives a last-insertion interface $\R{w}{X_3}{V'}$, where $X_3=\operatorname{core}(V)\in\E_{h-1}$ and $V'\in\U_{h-1}$. At the enclosing level the two consecutive right children $r,w$ are red and their uncle $X_1$ is black-rooted. The ordinary line case gives the transition in \cref{fig:b}(b)--(c):
+\[
+\B{r}{\R{v}{X_1}{X_2}}{\R{w}{X_3}{V'}}.
+\]
+The original node $v$ is now a red left child with exactly its original children. This is the red uncle needed next. At the same time, the returned region $V'\in\U_{h-1}$ supplies the input for the second smaller B call; preparing the uncle alone would not suffice. The line case ends its insertion with the local root $r$ black; it does not export a red focus or inspect the external parent. The algorithm completes this insertion before generating and executing the second phase. Thus the second call starts from a globally legal operation endpoint, rather than from a paused red--red conflict.
+
+\paragraph{Second phase: use the uncle and recover the recorded core.}\label{des:ci-phase-two}
+Run the smaller B construction on $V'$ with the upper half of the supply. This is the new rightmost preparation, below the red node $w$, whose sibling is the newly red $v$. Every upper-supply key exceeds all keys already inserted, so the actual search paths enter this rightmost region and produce the conflict at the intended parent and uncle. Its last interface is $\R{w'}{X_4}{V''}$, where $X_4=\operatorname{core}(V')\in\E_{h-1}$ and $V''\in\U_{h-1}$. The focus has red parent $w$ and red uncle $v$. The uncle-red case makes $v,w$ black and $r$ red, and the focus moves to $r$. The transition in \cref{fig:b}(d)--(e) gives the interface
+\[
+\R{r}{\B{v}{X_1}{X_2}}{\B{w}{X_3}{\R{w'}{X_4}{V''}}}.
+\]
+The left child is now literally $E$, including its black root and both old child links. The right child belongs to $\U_h$: its left child $X_3$ and the red child's left child $X_4$ are in $\E_{h-1}$, and its rightmost child $V''$ is in $\U_{h-1}$. Thus the two smaller calls successively use $V,V'\in\U_{h-1}$ and leave $V''\in\U_{h-1}$; the displayed constructor packages the last region into a member of $\U_h$. This recursive closure allows the exported interface to be used again one level higher. Matching black-heights alone would not establish that closure.
+
+At this point the enclosing insertion continues normally. A black external parent makes the displayed red focus a complete local endpoint. A global-root location causes final root blackening. A red external parent invokes the applicable enclosing fixup case. In particular B promises the displayed state \emph{inside} the complete trace, not this local tree as an endpoint under every possible parent.
+
+\paragraph{Why there are two phases in this construction.}\label{des:ci-base-case}
+For the selected plan, the two smaller calls have distinct jobs. The first line case makes $v$ red while keeping the local root black. The second call reaches a new red conflict and uses $v$ as its red uncle. The first line case terminates that insertion, so its continuation cannot also perform the second phase; another insertion is needed. This explains the chosen recursion. At height zero the input is $\NIL$, the supply has one key, and ordinary placement gives a red leaf with empty children. Its subsequent parent inspection or global-root blackening is part of that same complete insertion.
+
+\paragraph{Enter the preparation from an all-black tree.}\label{des:ci-a-entry}
+The A construction supplies the preparation that B expects. For $h\ge1$, use the globally legal input, supply, and marking conditions for A in the contract summary and start with $\B{v}{X_1}{X_2}\in\E_h$. First apply the smaller A construction to $X_2$; it leaves a member of $\U_{h-1}$ at that position. Then apply the smaller B construction there. Its interface $\R{r}{X_2}{V}$ is below the original black parent $v$, so the insertion stops without changing $v$ or its left child. The complete output is the input in \cref{fig:b}(a):
+\[
+\B{v}{X_1}{\R{r}{X_2}{V}}\in\U_h.
+\]
+For height zero A returns the empty program. Every call strictly decreases height: A at height $h$ calls A and B at height $h-1$, while B at height $h$ calls B at height $h-1$ twice. Proving both contracts together is a simultaneous height induction; the displayed program has no same-height call cycle, and B does not call A.

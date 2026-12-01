@@ -1,0 +1,42 @@
+\paragraph{Reading the generator as a finite construction.}\label{des:build-simulation}
+The program component in \cref{alg:build} can be generated while simulating its complete updates on a private tree value. The target $T$ is an input specification and is kept fixed. For this execution reading, fix the pruning and supply choices in $\Build$ to be those used by the helper procedures below, before forming its annotated record. In a nonbase case, first copy $T$ and perform the selected pruning deletion on that copy to obtain the particular $T^-$. Recursion supplies the program component for this exact predecessor. To generate the restoration suffix, initialize a separate simulated whole tree $W$ at $T^-$ and an empty operation list. This separates the deletion used for planning from the forward updates that will be returned.
+
+The following names describe operations on this mathematical simulation. The selection procedure \texttt{select\_pruning\_plan} takes $T$ and returns a leaf key $\lambda$ and a list \texttt{path} of pairs consisting of an ancestor key and its Recolor height parameter, in bottom-to-top order. In the red-leaf case the list is empty. Otherwise the selected top is a deepest red node or the all-black global root, the selected leaf is its leftmost leaf, and the list runs from that leaf's parent to the selected top with parameters $0,1,\ldots,s-1$. The helper \texttt{complete\_delete\_on\_copy} returns the tree obtained by the selected complete CLRS deletion on a copy of $T$; it appends no operation to the returned forward program. The procedure \texttt{emit} takes one operation symbol, executes that operation completely on the current $W$, and appends the same symbol once to the suffix, extending its actual run and event annotation. It does not execute a second copy of the operation.
+
+\paragraph{Current positions and a current supply.}\label{des:build-current-position}
+The procedure \texttt{locate\_key} searches the current $W$ and returns the occurrence position of the specified ancestor key. Every such target key is retained, and strict search order makes its current occurrence unique. The read-only operation \texttt{right\_position} descends one right-child link of a position; applying it twice at the current Recolor top locates its rightmost grandchild position, including when that child tree is $\NIL$. These positions are recomputed from the current $W$ for each batch. The procedure \texttt{right\_supply} takes that whole tree, that particular position, and a required length $m$; it returns a strictly increasing list of $m$ distinct keys absent from the whole tree, inside that position's search interval and above all keys of its current subtree. Thus its input is a location, not just an empty tree value that might occur at many positions.
+
+\paragraph{The allocation step has a finite recipe.}\label{des:build-finite-supply}
+Write $S$ for the subtree at the current position and $u$ for its interval's upper endpoint. If $S$ is nonempty, take $a=\max\keys(S)$ and a rational $b$ with $a<b<u$ when $u$ is finite, or take $b=a+1$ when it is unbounded above. If $S$ is empty, choose two rational endpoints $a<b$ strictly inside its nonempty search interval. Such choices can be made directly from the rational finite endpoints, using interior fractions or unit offsets in the unbounded cases. Form the increasing list of candidates
+\[
+a+\frac{j}{m+|W|+1}(b-a),\qquad j=1,\ldots,m+|W|.
+\]
+At most $|W|$ candidates are keys of the current whole tree. Discard them and take the first $m$ remaining candidates. This is the finite supply argument of \cref{lem:supply} at the exact location where it is needed. Freshness is checked against the current tree, so a value deleted in an earlier batch may be allocated again.
+
+\paragraph{An operational expansion of the nonbase branch.}\label{des:build-expansion}
+Here \texttt{copy} means an independent mathematical simulation of a tree value, \texttt{reverse} reverses a key list, and \texttt{++} concatenates operation lists. The name \texttt{Build\_prog} denotes the program projection $\Build_{\mathrm{prog}}$. The insertion and deletion symbols below have the complete-update meaning fixed in \cref{def:run}. With the selection and helper procedures just specified, the nonbase branch of this program projection reads as follows:
+\begin{verbatim}
+(lambda, path) = select_pruning_plan(T)
+Tminus = complete_delete_on_copy(T, lambda)
+prefix = Build_prog(Tminus)
+W = copy(Tminus)
+suffix = []
+emit(insert(lambda))
+for (qkey, h) in path:
+    qpos = locate_key(W, qkey)
+    xpos = right_position(right_position(qpos))
+    K = right_supply(W, xpos, 2^(h+1)-1)
+    for k in K:
+        emit(insert(k))
+    for k in reverse(K):
+        emit(delete(k))
+assert W == T
+return prefix ++ suffix
+\end{verbatim}
+The empty-tree and singleton branches are given in \cref{alg:build}. The displayed return is its program projection; the corresponding actual run and batch annotation are carried along with it in $\Build(T)$. The recursion decreases the target node count by one, the ancestor list is finite, and each allocation and update loop is finite. The terminal assertion expresses the literal endpoint supplied by \cref{lem:prunerestore}, rather than asking an unstructured search to find a sequence that happens to pass a test.
+
+\paragraph{Each appended Recolor is an ordinary update list.}\label{des:build-ordinary-batches}
+For the ordered supplies used here, unfolding \cref{alg:ab} lists every key of each input supply in increasing order: its base cases return an empty list or one insertion, and each recursive case concatenates the lower part before the upper part. Consequently the complete Recolor program used in the suffix inserts its whole batch in increasing order and then deletes that batch in decreasing order. The A/B contracts give the guarantees that make this simple list work, including the internal interface state of its last insertion. The simulation executes that insertion through its normal continuation. At a global root, standard final root blackening supplies the root version; under a black external parent it stops with the required red top. The generator never appends a separate instruction that sets a color or pauses fixup.
+
+\paragraph{Why the concatenation is justified.}\label{des:build-exact-join}
+The recursive prefix ends at the same literal $T^-$ used to initialize the suffix simulation, including its modified path colors and all unchanged context fields. This is the condition that permits their complete runs to concatenate. The deletion performed on the target copy belongs only to selecting and certifying that state; it is absent from the returned list. The simulated suffix consists of one permanent leaf insertion and the recorded auxiliary batches, so the final recorded tree is $T$ with every temporary occurrence removed. This gives an execution reading of the mathematical generator and its correctness proof in \cref{thm:exact}, not a claim that a separate pointer-based or extracted implementation has been verified.

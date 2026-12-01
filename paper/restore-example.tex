@@ -1,0 +1,43 @@
+\paragraph{Realizing the seven-node restoration by ordinary updates.}\label{des:restore-example-program}
+Return to \hyperref[des:global-seven]{the seven-node target $T_\star$}. Use again the local shorthand $b_x=\B{x}{\NIL}{\NIL}$ and $r_x=\R{x}{\NIL}{\NIL}$ for each rational $x$, and let $T_\star^-$, $W_0$, and $W_1$ denote the predecessor and the two states specified there. At the first restoration site, with key $2$, the Recolor parameter is $h=0$. The rightmost grandchild is an empty position with search interval $(3,4)$, so choose the single temporary key $\kappa=7/2$. At the second site, with key $4$, the parameter is $h=1$. Its rightmost grandchild is the black leaf $b_7$, with interval $(6,+\infty)$, so choose temporary keys $8,9,10$. These choices give the following concrete restoration program, executed from $T_\star^-$:
+\[
+\begin{aligned}
+\rho_\star={}&\Ins(1)\,
+\underbrace{\Ins(\kappa)\,\Del(\kappa)}_{\text{Recolor at }2,\ h=0}\\
+&\underbrace{\Ins(8)\,\Ins(9)\,\Ins(10)\,
+\Del(10)\,\Del(9)\,\Del(8)}_{\text{Recolor at }4,\ h=1}.
+\end{aligned}
+\]
+The pruning deletion $\Del(1)$ was used to determine $T_\star^-$; it is not in $\rho_\star$. A complete program from the empty tree consists of the selected program for that exact predecessor followed by this nine-update suffix.
+
+\paragraph{The first batch stops at a black external parent.}\label{des:restore-example-first-batch}
+After $\Ins(1)$ the tree is $W_0$. Inserting $\kappa$ meets red parent $3$ and red uncle $1$, so the uncle-red case blackens $1,3$ and reddens $2$. Its new focus has black parent $4$, where repair stops. The new node $\kappa$ is a red leaf under $3$; deleting it needs no fixup. Thus the first completed batch reaches $W_1$ with its temporary node absent.
+
+\paragraph{The second batch includes the global-root continuation.}\label{des:restore-example-second-batch}
+The complete-operation endpoints of the suffix are listed below.
+\begin{center}
+\begingroup\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}p{.17\textwidth}X@{}}
+\toprule
+Operation & Complete-operation endpoint\\
+\midrule
+$\Ins(1)$ & $W_0$\\
+$\Ins(\kappa)$ & $\B{4}{\R{2}{b_1}{\B{3}{\NIL}{r_\kappa}}}{\R{6}{b_5}{b_7}}$\\
+$\Del(\kappa)$ & $W_1$\\
+$\Ins(8)$ & $\B{4}{\R{2}{b_1}{b_3}}{\R{6}{b_5}{\B{7}{\NIL}{r_8}}}$\\
+$\Ins(9)$ & $\B{4}{\R{2}{b_1}{b_3}}{\R{6}{b_5}{\B{8}{r_7}{r_9}}}$\\
+$\Ins(10)$ & $\B{4}{\B{2}{b_1}{b_3}}{\B{6}{b_5}{\R{8}{b_7}{\B{9}{\NIL}{r_{10}}}}}$\\
+$\Del(10)$ & $\B{4}{\B{2}{b_1}{b_3}}{\B{6}{b_5}{\R{8}{b_7}{b_9}}}$\\
+$\Del(9)$ & $\B{4}{\B{2}{b_1}{b_3}}{\B{6}{b_5}{\B{8}{r_7}{\NIL}}}$\\
+$\Del(8)$ & $T_\star$\\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{center}
+The insertion of $9$ creates a right--right conflict with red parent $8$ and black uncle $\NIL$ at grandparent $7$. The line case blackens $8$, reddens $7$, and left-rotates at $7$, producing the black local root in that row. Insertion of $10$ next meets red parent $9$ and red uncle $7$. Its first uncle-red case blackens $7,9$ and exposes red focus $8$. This is an internal insertion interface state: the same insertion continues because its parent $6$ is red. The external uncle is $2$, also red, so another uncle-red case blackens $2,6$ and reddens $4$; final root blackening then makes $4$ black. The row for $\Ins(10)$ includes all of this continuation.
+
+Deleting $10$ removes a red leaf. Deleting black leaf $9$ next uses black sibling $7$ with two black children, reddens $7$, and blackens red parent $8$ to absorb the deficit. Finally $8$ has the single red left child $7$; deleting $8$ replaces it by $7$ and blackens $7$. All three temporary nodes of this batch disappear, with the four original black grandchild trees restored literally.
+
+\paragraph{Which root condition is being used?}\label{des:restore-example-root-conditions}
+The first batch is a nonroot use: its black external parent $4$ stops repair with local root $2$ red. The last batch is a global-root use: ordinary CLRS finalization keeps $4$ black. For a red-top configuration below a black external parent, the corresponding last insertion instead stops with that top red. Its auxiliary keys must be chosen inside its own current search interval; the numerical supply $8,9,10$ above is justified by this example's unbounded upper interval. The distinction changes the required endpoint contract, and is effected by the ordinary insertion continuation rather than an additional color-setting instruction.

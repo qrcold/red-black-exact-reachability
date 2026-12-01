@@ -1,0 +1,32 @@
+\subsection{The local task and a candidate interface}\label{des:ci-local-interface}
+
+\paragraph{Which colors must change together?}\label{des:ci-height-compensation}
+The preceding restoration problem asks for the following local capability. Fix $h\in\mathbb N$, rational keys $q,a,b$, and four specified, search-ordered, perfect all-black tree values $X_1,X_2,X_3,X_4$, each of black-height $h$. Suppose a globally legal whole tree has a specified occurrence of
+\[
+S=\B{q}{\R{a}{X_1}{X_2}}{\R{b}{X_3}{X_4}}.
+\]
+The child relations and keys of these original trees must be retained. Under a black external parent, the desired local output is
+\[
+S'=\R{q}{\B{a}{X_1}{X_2}}{\B{b}{X_3}{X_4}}.
+\]
+Both trees have black-height $h+1$: the input contributes the black node $q$, whereas the output contributes one of the newly black nodes $a,b$. Blackening $a,b$ while leaving $q$ black would instead give black-height $h+2$ and would violate height matching with the unchanged external sibling. Thus, once the plan is to blacken both children and preserve the external context, reddening $q$ is required. Its external parent must be black to avoid a new red--red edge. At the global root there is no external sibling to match, and the complete CLRS update must leave $q$ black; the resulting height is then $h+2$. These are two different location conditions, rather than one transformation applied without regard to the parent.
+
+\paragraph{Select an existing insertion case.}\label{des:ci-rule-choice}
+The insertion uncle-red case performs exactly the three nonroot color assignments just requested: a red parent and a red uncle become black, and their black parent becomes red, without a rotation. We choose to arrange for $b$ to be the red parent, $a$ the red uncle, and $q$ their common black parent. This is a proof strategy using an available CLRS case.
+
+A direct insertion somewhere in $X_4$ does not generally create the needed conflict at $b$. If $h>0$, every existing node of $X_4$ is black, so the new red leaf has a black parent and its insertion stops there. The exceptional case $h=0$ has $X_4=\NIL$: a new red leaf is placed directly below $b$, and the desired uncle-red case already applies. For larger $h$, the missing capability is to carry a red insertion focus through the all-black rightmost tree while recovering that tree literally.
+
+\paragraph{Specify the exit before choosing its preparation.}\label{des:ci-red-exit}
+Write $E:=X_4$ for the original all-black tree at the chosen position. Let $z\in\mathbb Q$ be an auxiliary key and let $V$ be a finite locally valid tree with a black root, possibly $\NIL$, and black-height $h$. A useful candidate insertion interface is the search-ordered constructor
+\[
+\R{z}{E}{V},\qquad
+\keys(E)<z<\keys(V),\qquad \bh(V)=h,
+\]
+where the nodes at $z$ and in $V$ are designated temporary, and $E$ is the literal original tree value. The notation describes an insertion interface state: the red local root is the current fixup focus, about to inspect its external parent $b$. It need not be a legal complete-operation endpoint when that external parent is red. Internally, the displayed children have black roots and matching black-heights, so the only intended red--red conflict is the edge from $b$ to $z$.
+
+Each part of this proposed interface serves an obligation already present in the task. A red focus triggers the chosen case at $q$. The literal left child $E$ makes exact recovery meaningful. Putting all auxiliary keys to its right permits a cleanup that deletes maxima without replacing an original key by a successor. Equality of the child black-heights is required by internal validity at the red root. These requirements do not yet prescribe the shape of $V$ or prove that the interface can be reached. A left-side auxiliary region can be treated by the mirrored cases. We choose the right side for a uniform orientation.
+
+\paragraph{Separate insertion preparation from cleanup.}\label{des:ci-batch-choice}
+We will insert a finite auxiliary batch, use its last insertion to trigger the uncle-red case, and then delete the entire batch. At the completed insertion endpoint, the node $b$ is black. The candidate subtree $\R{z}{E}{V}$ is therefore below a black external parent when cleanup begins, even though its insertion interface was reached below a red parent. This change of external condition is what permits the cleanup problem to be studied locally.
+
+This division is an obligation to be checked, not a consequence of merely calling the new keys temporary. The insertion phase must deliver the stated red-focus interface with the exact left child. The deletion phase must restore $E$ and leave its external context unchanged. We test the latter requirement first, using only the displayed candidate and no special choice of right-region shape; the formal insertion preparation is then designed to deliver an interface accepted by that cleanup.

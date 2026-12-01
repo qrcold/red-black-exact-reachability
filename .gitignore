@@ -1,0 +1,16 @@
+# Lean and local verification
+/code/.lake/
+/code/verification/
+
+# Python
+__pycache__/
+*.pyc
+
+# TeX auxiliary files
+/paper/*.aux
+/paper/*.blg
+/paper/*.fdb_latexmk
+/paper/*.fls
+/paper/*.log
+/paper/*.out
+/paper/*.synctex.gz

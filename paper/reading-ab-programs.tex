@@ -1,0 +1,32 @@
+\paragraph{The generated word is just the increasing insertion word.}\label{des:ci-increasing-word}
+Fix $h\in\mathbb N$. For a strictly increasing rational list $K=(k_1,\ldots,k_m)$, write
+\[
+\operatorname{inc}(K):=\Ins(k_1)\cdots\Ins(k_m).
+\]
+For an A supply of length $2^h-1$ or a B supply of length $2^h$, respectively, the returned operation list is $\operatorname{inc}(K)$ whenever the corresponding partial generator in \cref{alg:ab} is defined. This follows directly by height induction on the code. At height zero A returns the empty word for its empty supply and B returns the sole supplied insertion. At positive height, each generator splits the increasing list as $K_1K_2$, returns the lower subprogram before the upper subprogram, and introduces no other operation. The induction hypothesis identifies these two words as $\operatorname{inc}(K_1)$ and $\operatorname{inc}(K_2)$, whose concatenation is $\operatorname{inc}(K)$. The Execute lines change the simulated tree used to locate the next subproblem; they neither reorder the returned word nor add another copy of its operations.
+
+\paragraph{Derive the insertion counts from the call graph.}\label{des:ci-call-counts}
+Let $a_h$ and $b_h$ denote the lengths of the A and B words on their admissible height-$h$ inputs. The base branches and supply splits give
+\[
+a_0=0,\qquad b_0=1,\qquad
+a_h=a_{h-1}+b_{h-1},\quad b_h=2b_{h-1}\quad(h\ge1).
+\]
+Induction gives $b_h=2^h$. Substituting this into the first recurrence and expanding from $a_0=0$ gives
+\[
+a_h=\sum_{j=0}^{h-1}2^j=2^h-1,
+\qquad a_h+b_h=2^{h+1}-1,
+\]
+where the sum is empty when $h=0$. The local recoloring program specified in \cref{lem:recolor} first uses A and then B at the same height. Its auxiliary insertion batch therefore has the last displayed size. This count follows from complete insertions in the returned word, rather than from counting intermediate fixup states as operations.
+
+\paragraph{A program and a trace witness are different data.}\label{des:ci-execution-contracts}
+The increasing-word identity gives a simple execution description: insert the supplied keys in order using the ordinary complete CLRS routine. The recursive generators remain useful because they locate the subproblems and organize the proof of what happens during that execution. Their contracts are different. A describes an operation endpoint in the original external context. B describes all earlier endpoints and one particular insertion interface state inside the last insertion; it also specifies how ordinary continuation behaves under a black parent or at the global root.
+
+Thus generating a word is not the same as executing it, and knowing the word does not itself prove the interface assertion. Conversely, observing the B interface does not authorize stopping an insertion there. The last insertion must run to completion, including the line case, uncle-red case, or external continuation demanded by its enclosing configuration. \Cref{lem:ab} establishes definedness and these execution properties for the displayed generators; the word calculation above does not replace that proof.
+
+\paragraph{Read the entire local program as one insertion batch and its reverse cleanup.}\label{des:ci-complete-word}
+In the local recoloring application, the A supply is the lower part of one increasing fresh list $K$, and the B supply is its upper part. Hence their concatenation inserts $K$ in increasing order. At the final interface their auxiliary nodes are exactly the separator $z$ and the right region; the original tree is the literal left child. Search ordering makes $z$ smaller than every key in that temporary right region, while the interface contract accounts for every key inserted in this batch. The cleanup deletes that region in decreasing key order and then deletes $z$. It therefore deletes precisely $K$ in reverse order. The complete word has the form
+\[
+\Ins(k_1)\cdots\Ins(k_m)\,
+\Del(k_m)\cdots\Del(k_1).
+\]
+Its simplicity is compatible with a recursive proof: the recursion explains why these ordinary updates expose the right insertion case and subsequently restore the exact original subtree. It is not an additional runtime primitive.

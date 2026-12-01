@@ -1,0 +1,57 @@
+\paragraph{A height-two run exposes both recursive preparations.}\label{des:ci-height-two-insertions}
+For this separate run, use again the black- and red-leaf abbreviations $B_k:=\B{k}{\NIL}{\NIL}$ and $R_k:=\R{k}{\NIL}{\NIL}$ from the \hyperref[des:ci-height-one]{earlier height-one calculation}.
+Take
+\[
+E=\B{2}{B_1}{B_3},\qquad
+C_2[S]:=\B{0}{\B{-2}{B_{-3}}{B_{-1}}}{S}.
+\]
+The whole input $C_2[E]$ is globally legal, and its selected hole has the black external parent $0$. Insert the fresh keys $4,5,6,7,8,9,10$ in that order. The first three insertions are the A word at height two. Their successive complete local endpoints are
+\[
+\begin{aligned}
+S_4&=\B{2}{B_1}{\B{3}{\NIL}{R_4}},\\
+S_5&=\B{2}{B_1}{\B{4}{R_3}{R_5}},\\
+S_6&=\B{2}{B_1}{\R{4}{B_3}{\B{5}{\NIL}{R_6}}}.
+\end{aligned}
+\]
+Here the subscript records the last inserted key, not a height. The smaller A call inserted $4$ into the original right child $B_3$. The following smaller B call inserted $5,6$ and exported the red root $4$, which stopped below the black original node $2$. Thus $S_6\in\U_2$ has identified core $E$. At this endpoint $E$ is a recorded tree value, not a connected subtree: node $2$ currently has right child $4$, with $B_3$ below its left link.
+
+The B word at height two has two smaller B calls, using $7,8$ and then $9,10$. Inserting $7$ in its first phase gives the complete endpoint
+\[
+S_7=\B{2}{B_1}{\R{4}{B_3}{\B{6}{R_5}{R_7}}}.
+\]
+During insertion of $8$, the smaller call first reaches the internal interface
+\[
+\B{2}{B_1}{\R{4}{B_3}{\R{6}{B_5}{\B{7}{\NIL}{R_8}}}}.
+\]
+At the enclosing level this has the red right--right pair $4,6$ and black uncle $B_1$. Continuing the \emph{same} insertion through its line case gives the complete endpoint
+\[
+S_8=\B{4}{\R{2}{B_1}{B_3}}{\R{6}{B_5}{\B{7}{\NIL}{R_8}}}.
+\]
+This is the first preparation: the original root $2$ is red with its original children, and the black local root is $4$. The second smaller B call starts from this completed tree, at the new rightmost height-one preparation. Inserting $9$ gives
+\[
+S_9=\B{4}{\R{2}{B_1}{B_3}}{\R{6}{B_5}{\B{8}{R_7}{R_9}}}.
+\]
+During insertion of $10$, that smaller call reaches
+\[
+\B{4}{\R{2}{B_1}{B_3}}{\R{6}{B_5}{\R{8}{B_7}{\B{9}{\NIL}{R_{10}}}}}.
+\]
+The enclosing red parent is $6$ and its uncle $2$ is red. The uncle-red case blackens both, reddens $4$, and yields
+\[
+S_{10}=\R{4}{E}{\B{6}{B_5}{\R{8}{B_7}{\B{9}{\NIL}{R_{10}}}}}.
+\]
+This is the height-two B interface. In $C_2$ it is also the endpoint because parent $0$ is black. The second preparation has restored the original core as a connected black left child and left a new member of $\U_2$ on the right. Every displayed internal interface belongs to the trace of a complete insertion; none is an extra user operation or a point at which the next insertion begins.
+
+\paragraph{Bridge the seven inserted keys to the cleanup calculation.}\label{des:ci-height-two-cleanup-bridge}
+Starting from $S_{10}$, delete $10,9,8$ in decreasing order. These deletions change only its right region, whose successive complete values are
+\[
+\begin{aligned}
+V_{10}&=\B{6}{B_5}{\R{8}{B_7}{B_9}},\\
+V_9&=\B{6}{B_5}{\B{8}{R_7}{\NIL}},\\
+V_8&=\B{6}{B_5}{B_7}.
+\end{aligned}
+\]
+Deleting $10$ removes a red leaf. Deleting the black leaf $9$ reddens its sibling $7$ and blackens the red parent $8$, absorbing the deficit inside the right region. Deleting $8$ replaces it by its sole red child $7$ and blackens that replacement; this is not a deletion crossing event at the separator $4$. The local subtree is now
+\[
+\R{4}{\B{2}{B_1}{B_3}}{\B{6}{B_5}{B_7}}.
+\]
+It is exactly the input of the \hyperref[des:cleanup-h2]{height-two cleanup calculation}, which explicitly continues with deletions $7,6,5,4$. That calculation shows the first crossing, the later rotation that restores the original root $2$, and the final removal of separator $4$, leaving $E$ literally. Hence this example includes seven increasing insertions and seven decreasing deletions; the three preliminary deletions above and the four remaining deletions in that calculation together account for the entire auxiliary batch. The general restoration statement is \cref{lem:deleteaux}.

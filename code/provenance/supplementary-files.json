@@ -1,0 +1,13 @@
+{
+  "inside_snapshot": false,
+  "origin": "2026-10-09 independent publication audit",
+  "files": [
+    {
+      "path": "supplementary/AuditCounterexamples.lean",
+      "bytes": 24779,
+      "sha256": "2a29c88f617aac2945b01dc7b73450de463e97e79e8f28c3c03e71743e245827"
+    }
+  ],
+  "paper_label": "prop:three",
+  "paper_result": "Proposition 1.2"
+}

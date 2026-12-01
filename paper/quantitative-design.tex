@@ -1,0 +1,75 @@
+\paragraph{Reading the costs from the program.}\label{des:quant-batch-accounting}
+The quantitative bounds can be obtained in the order in which the program is assembled. First fix one completed Recolor batch of height parameter $h\in\mathbb N$, its actual annotated run, and an initial whole-tree size $N$. Its A program inserts $2^h-1$ supplied keys and its B program inserts $2^h$ further keys, giving $m_h=(2^h-1)+2^h=2^{h+1}-1$ temporary occurrences in total. The deletion phase removes precisely those occurrences. Thus the two phases give
+\[
+I=D=A=m_h,\qquad L=2m_h,\qquad
+P=N+m_h,\qquad Q=m_h.
+\]
+The two peaks are attained together after the last insertion and before the first deletion. This interpretation uses complete-operation endpoints: the internal rotations or interface states do not introduce extra counted updates or additional peak observations.
+
+\paragraph{A path cost is a sum of batch costs.}\label{des:quant-path-accounting}
+For a complex restoration, let $s\in\mathbb N$ with $s\ge1$ be the number of nonempty levels in either all-black child of its selected top, and set $H=s+1$. The parameter $H$ counts nonempty levels of the entire selected block. If its top is red, that block has black-height $s=H-1$; a black top instead gives black-height $H$. Thus $H$ is not the block's black-height in the red-top case. The successive Recolor parameters are the grandchild heights $h=0,1,\ldots,H-2$. There is one initial permanent leaf insertion and one completed batch at each of those parameters, so
+\[
+\begin{aligned}
+c_H&=\sum_{h=0}^{H-2}(2^{h+1}-1)=2^H-H-1,\\
+r_H&=1+2c_H=2^{H+1}-2H-1.
+\end{aligned}
+\]
+The sum counts temporary creation events across all the batches. Their simultaneous peak is the size of the largest batch, because each batch is cleaned up before the next starts.
+
+\paragraph{The first three path sizes.}\label{des:quant-small-table}
+The table concerns one restoration suffix, rather than the entire program used to reach its predecessor.
+\begin{center}
+\begingroup\small
+\begin{tabular}{@{}cclcc@{}}
+\toprule
+Block levels $H$ & Batch parameters & Creations $c_H$ & Temporary peak & Updates $r_H$\\
+\midrule
+$2$ & $0$ & $1$ & $1$ & $3$\\
+$3$ & $0,1$ & $1+3=4$ & $3$ & $9$\\
+$4$ & $0,1,2$ & $1+3+7=11$ & $7$ & $23$\\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{center}
+The $H=3$ row is realized by \hyperref[des:restore-example-program]{the nine-update suffix for the seven-node target}: one temporary occurrence is created and removed in its first batch, and three are created and removed in its second. Four cumulative creations thus yield a simultaneous peak of three, without requiring four distinct values to be reserved for all later uses.
+
+\paragraph{From a local linear cost to the quadratic total.}\label{des:quant-direct-sum}
+Fix the single selected record $\mathcal W$, with program $\sigma$, for a nonempty target $T$ with $n=|T|$. Reading its recursive choices forward from the singleton base gives one restoration to each size $k=2,\ldots,n$. Let $\ell_k$ be the actual number of complete updates in that particular restoration. This notation refers to the fixed history; it does not define an exact length depending only on size.
+
+At a complex step to size $k$, write $H\ge2$ for the number of levels in its selected block. That block alone has $2^H-1$ nodes, so $2^H-1\le k$. Consequently
+\[
+\ell_k=r_H=2^{H+1}-2H-1
+\le2k-2H+1\le2k-3.
+\]
+A red-leaf step has $\ell_k=1\le2k-3$ as well. Starting with the singleton's one insertion and summing these actual step costs now gives
+\[
+\begin{aligned}
+L(\sigma)&=1+\sum_{k=2}^{n}\ell_k
+\le1+\sum_{k=2}^{n}(2k-3)\\
+&=1+(n-1)^2=n^2-2n+2,
+\end{aligned}
+\]
+where the sums are empty at $n=1$. The quadratic expression is thus obtained from the per-restoration linear budget. The simultaneous induction in \cref{thm:quant} retains that same budget together with the run and its other quantities.
+
+\paragraph{Why the peaks remain linear.}\label{des:quant-serial-maxima}
+For each restoration to size $k$ in this fixed history, let $p_k$ and $q_k$ be its actual total-node and temporary-node peaks. Its initial permanent insertion raises the size from $k-1$ to $k$. Every later batch starts and ends at size $k$ with no live temporary events. In a complex step of block height $H$, the last batch is largest, so
+\[
+q_k=2^{H-1}-1,\qquad p_k=k+q_k,\qquad
+2q_k+1=2^H-1\le k.
+\]
+Hence $2p_k+1\le3k$. A red-leaf step has $p_k=k$ and $q_k=0$ and satisfies the same two inequalities for $k\ge2$. Over the whole program the actual peaks are
+\[
+P(\mathcal W)=\max\{1,p_2,\ldots,p_n\},\qquad
+Q(\mathcal W)=\max\{0,q_2,\ldots,q_n\}.
+\]
+At $n=1$ only the initial entries in these maxima occur. Since every $k\le n$, the local inequalities give $2P+1\le3n$ and $2Q+1\le n$. Serial composition is the relevant resource feature: completed batches contribute their maxima to these peaks, even though their creation counts accumulate.
+
+\paragraph{The exact global identities count occurrences.}\label{des:quant-event-identities}
+There is one permanent insertion for each one-node growth step, including the singleton base, giving $n$ permanent insertions. Every other insertion belongs to a temporary batch and has one paired deletion, and there are no other forward deletions. For the same selected record, this gives
+\[
+D=A,\qquad I=n+A,\qquad L=n+2A.
+\]
+These are counts of creation occurrences and their paired removals. Reusing a rational key after its earlier temporary occurrence has been deleted creates a new event; using that value later for a permanent node does not make the earlier event live again. The peak $Q$ uses the cardinality of the current live-event set in \cref{def:peaks}, whereas $A$ accumulates all designated creations.
+
+\paragraph{Design choices and constraints.}\label{des:design-choices-scope}
+Reverse pruning, one-sided temporary keys, the leftmost leaf, and an insertion phase followed by cleanup are choices of this proof strategy. Within that strategy, the black-height matching condition explains the compensating color change in the nonroot task; the first actual deletion crossing event gives the residual $\mathcal F_k$ layout; and, in a positive-height B step, the selected left rotation fixes the original right half of the core as the temporary parent's left child. Repeated use of B explains why its output must retain a suitable auxiliary region, while A supplies the way into that input shape. B itself calls smaller B programs, whereas A calls smaller A and B programs; their properties are proved together by height induction.

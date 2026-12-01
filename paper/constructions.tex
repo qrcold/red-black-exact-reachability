@@ -1,0 +1,231 @@
+\section{Auxiliary Constructions}\label{sec:aux}
+The local task and cleanup constraints derived in \cref{sec:model} specify the obligations for this section. We construct the insertion preparation, retain its literal core identities, and verify the complete local program.
+
+\subsection{Fresh keys inside a search interval}
+The constructions add nodes to the right of a located subtree while remaining inside its search interval. The phrase ``to the right'' refers to key order, not merely to an initial child position: rotations may change the temporary shape, but preserve this order.
+
+\begin{lemma}[Finite right-hand supply]\label{lem:supply}
+Let $W=C[S]$ be a finite globally legal red--black search tree and let $J_C$ be the valid search interval of its hole. For any integer $m\ge0$, there are $m$ distinct rational keys in $J_C$, absent from $W$, each larger than every key of $S$.
+\end{lemma}
+\begin{proof}
+Write $u:=u_C$ for the upper endpoint of $J_C$. For nonempty $S$, let $a=\max\keys(S)$, which is strictly below $u$. Choose rational $b>a$ below $u$ if $u$ is finite, or $b=a+1$ otherwise. For empty $S$, choose rational endpoints $a<b$ strictly inside $J_C$; a nonempty rational interval, including either unbounded case, admits such endpoints. Consider the $m+|W|$ distinct rationals
+\[
+a+\frac{i}{m+|W|+1}(b-a),\qquad 1\le i\le m+|W|.
+\]
+At most $|W|$ belong to $\keys(W)$, so at least $m$ remain. Choose any $m$ of them. They satisfy the interval, freshness, and order conditions. If $m=0$, the empty supply suffices.
+\end{proof}
+
+For $W=C[S]$ as in \cref{lem:supply}, a right-hand supply of length $m$ means a strictly increasing finite list $K=(k_1,\ldots,k_m)$ of rational keys, each absent from $\keys(W)$, lying in $J_C$, and larger than every key of $S$; $|K|$ denotes its list length. The lemma supplies such a list by sorting the chosen keys. When this list is divided into lower and upper parts, every upper key exceeds all lower keys. It therefore remains fresh after the lower part has been inserted and lies to the right of the enlarged subtree. The recursive calls below use only right subtrees, which add lower bounds but introduce no new upper bound. Thus the same ordered supply is compatible with their nested intervals. Freshness is relative to the current tree. We do not require a rational value to be globally reserved forever or forbidden from appearing in a later permanent node.
+
+\subsection{The A/B insertion constructions}
+\input{preview-recolor-word}
+\input{example-ab-height-one}
+
+\input{design-ab-preparation}
+
+The following two families formalize the original all-black trees and the preparation selected by this calculation.
+
+\begin{definition}[Perfect and auxiliary families]\label{def:eu}
+For each $h\in\mathbb N$, the symbols $\E_h$ and $\U_h$ denote sets of finite rational-keyed colored trees. They are defined recursively by
+\begin{equation}\label{eq:eu}
+\begin{aligned}
+\E_0&=\U_0=\{\NIL\},\\
+\E_{h+1}&=\left\{\B{v}{L}{R}\;\middle|\;
+v\in\mathbb Q,\ L,R\in\E_h\right\},\\
+\U_{h+1}&=\left\{\B{v}{L}{\R{z}{M}{V}}\;\middle|\;
+\begin{array}{l}v,z\in\mathbb Q,\ L,M\in\E_h,\\V\in\U_h\end{array}\right\}.
+\end{aligned}
+\end{equation}
+These families specify shape and color only; search ordering is a separate condition. In particular, when a displayed constructor is used as a search tree, $\BST$ is required of the whole constructor, including the comparison $v<z$ in the $\U_{h+1}$ layout even if $M=\NIL$. A concrete member is denoted by a tree variable such as $E\in\E_h$ or $U\in\U_h$, never by the family symbol itself in a child position. Superscripts and primes distinguish bound instances; they do not require different instances to have different values. Repeated use of the same tree variable denotes the same literal tree, and all height-zero members are $\NIL$.
+\end{definition}
+
+With the local bindings of the \hyperref[des:ci-height-one]{height-one calculation}, its prepared endpoint satisfies $S_1\in\U_1$. This is the family notation for the concrete tree already displayed there.
+
+\begin{lemma}[Properties of the two families]\label{lem:eu}
+For every $h\in\mathbb N$, $E\in\E_h$, and $U\in\U_h$ with $\BST(E)$ and $\BST(U)$, both trees are locally valid, have black roots and black-height $h$, and satisfy
+\begin{equation}\label{eq:eu-size}
+|E|=2^h-1,\qquad |U|=2^{h+1}-2.
+\end{equation}
+Every locally valid all-black tree belongs to $\E_h$ for some $h\in\mathbb N$.
+\end{lemma}
+\begin{proof}
+The first assertions follow by induction in \cref{eq:eu}. At the displayed red node of any $U\in\U_{h+1}$ the two child roots are black and both child heights are $h$; at its black root both child heights are $h$. The same induction shows that all members of each family have a common node count; let $e_h$ and $u_h$ denote these counts for $\E_h$ and $\U_h$, respectively. They satisfy $e_{h+1}=1+2e_h$ and $u_{h+1}=2+2e_h+u_h$, with $e_0=u_0=0$, giving the displayed formulas. For the last assertion, take the tree's black-height $h$. At height zero an all-black tree is empty. At positive height its root is black and both all-black children have height $h-1$; apply induction.
+\end{proof}
+
+\begin{definition}[An identified core in an auxiliary shape]\label{def:core}
+Let $\mathsf{Tree}$ denote the set of tree values in \cref{def:tree}. Define the tree-valued map
+\[
+\operatorname{core}:\bigcup_{h\in\mathbb N}\U_h\longrightarrow\mathsf{Tree}
+\]
+by $\operatorname{core}(\NIL)=\NIL$ and by the following unique nonempty constructor decomposition. For $h\in\mathbb N$ with $h>0$ and $S\in\U_h$, there are unique $v,r\in\mathbb Q$ and tree values $X_1,X_2,V$ such that
+\[
+S=\B{v}{X_1}{\R{r}{X_2}{V}},\qquad
+X_1,X_2\in\E_{h-1},\quad V\in\U_{h-1}.
+\]
+Set $E=\operatorname{core}(S):=\B{v}{X_1}{X_2}\in\E_h$. The map uses the constructor decomposition of $S$, so its value does not depend on choosing a height witness. This is a recorded tree value, not an assertion that $E$ is currently a connected subtree of $S$: the right child of $v$ in $S$ is the node $r$, not $X_2$. The definition records the literal key $v$ and child trees $X_1,X_2$ to be restored. A search-ordered auxiliary input also carries supplied origin-marking data $\chi$: they identify the current occurrences of $v,X_1,X_2$ protected by this call, and designate $r$ and all nodes of $V$ as temporary. These identities refer to the input or insertion-origin records of \cref{sec:model}, not to shape membership alone. Previously present auxiliary nodes keep their supplied origin records; fresh auxiliary insertions create new temporary occurrences.
+\end{definition}
+
+For a local input subtree $S$, its marking $\chi$ assigns each current node of $S$ its inherited origin and a protected or temporary designation relative to this call. Origins agree with the inherited history; local protection does not change an outer temporary designation. In the auxiliary input of \cref{def:core}, the protected occurrences are exactly those recorded in $E=\operatorname{core}(S)$; all other occurrences in $S$ are temporary.
+
+Let $\mathsf A(h,W,C,S,K)$ and $\mathsf B(h,W,C,S,K)$ be the partial recursive program generators specified by \cref{alg:ab}. Their arguments are a height $h\in\mathbb N$, tree values $W,S\in\mathsf{Tree}$, a specified context $C$ with $W=C[S]$, and a finite rational-key list $K$. The supplied input origin-marking data $\chi$ accompany assertions about protected and temporary occurrences but do not affect the generated lists. Their outputs are lists of insertion operations; $A_h$ and $B_h$ denote those lists for the input under discussion. A recursive call has height $h-1$, and the displayed height-zero branch is its base case. The generators are partial if a required input layout, supply split, or execution is unavailable. Each call maintains a local mathematical simulation initialized at $W$; computing a subprogram does not execute it in its caller's simulation. An Execute line advances that simulation by the prefix's complete CLRS insertions. The lemma following the algorithm proves that the generators are defined on the stated inputs, gives their complete runs, and, for B, supplies a separate witness to an insertion interface state inside the last insertion. Below, ``interface state'' abbreviates ``insertion interface state.'' This state witness is not an additional operation or an unfinished program output.
+
+In the pseudocode, $A(h,S,K)$ abbreviates $\mathsf A(h,W,C,S,K)$ for the current whole tree $W$ and the context $C$ locating the indicated occurrence of $S$; the same convention applies to B. After an Execute line, references to an updated or rightmost subtree use the completed whole tree and its actual locating context. Here $K_1K_2$ denotes concatenation of key sublists and $\pi_1\pi_2$ denotes concatenation of operation lists. Return only returns the operation list; it does not execute that list in its caller's simulation or leave an insertion pending. The pseudocode describes programs of complete insertions. A recursive B call's last interface state is observed within its insertion, whose continuation is supplied by the enclosing configuration. There is no extra user operation that pauses an insertion or recolors nodes. This is how the mutually inductive proof specifies the behavior of the ordinary updates.
+
+\noindent\textbf{A/B contract summary.}
+The following table summarizes \cref{lem:ab} under its respective input conditions; it adds no assertion to that lemma and does not replace its proof. The common input is the specified globally legal $W=C[S]$, its marking $\chi$, and a right-hand supply $K$.
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.18\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+ & A & B\\
+\midrule
+Input & A specified $S=E\in\E_h$, protected by $\chi$ & A specified $S\in\U_h$ with identified core $E=\operatorname{core}(S)$\\
+Supply size & $2^h-1$ & $2^h$\\
+Output program & Complete CLRS insertions & Complete CLRS insertions\\
+Key guarantee & Complete-operation endpoint $C[U]$ with $U\in\U_h$ & The last insertion has an internal interface state with focus subtree $\R{z}{E}{U'}$, $U'\in\U_h$\\
+External context & The complete-operation endpoint has the same $C$ & The interface state has the same $C$; normal fixup must still complete\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{algorithm}[htbp]
+\caption{A/B insertion programs, with supplies in increasing order}\label{alg:ab}
+\begin{algorithmic}[1]
+\Function{A}{$h,S,K$}
+\If{$h=0$}\State \Return the empty program\EndIf
+\State Split $K=K_1K_2$, with $|K_1|=2^{h-1}-1$, $|K_2|=2^{h-1}$
+\State $\pi_1\gets A(h-1,\text{right child of }S,K_1)$
+\State Execute $\pi_1$; $\pi_2\gets B(h-1,\text{updated right child},K_2)$
+\State \Return $\pi_1\pi_2$\Comment{B stops at the black parent in this use}
+\EndFunction
+\Function{B}{$h,S,K$}
+\If{$h=0$}\State \Return the insertion of the sole key of $K$\EndIf
+\State Split $K=K_1K_2$ into halves of size $2^{h-1}$
+\State $\pi_1\gets B(h-1,\text{rightmost subtree }V\in\U_{h-1}\text{ in }S,K_1)$
+\State Execute $\pi_1$, including its line-case continuation
+\State $\pi_2\gets B(h-1,\text{new rightmost subtree }V'\in\U_{h-1},K_2)$
+\State \Return $\pi_1\pi_2$\Comment{Last interface state precedes external continuation}
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+
+\input{design-ab-closure}
+
+\begin{lemma}[A/B insertion lemma]\label{lem:ab}
+Fix $h\in\mathbb N$ and a globally legal tree $W=C[S]$, with this occurrence of $S$ and its context $C$ fixed. Let $K$ be a right-hand supply for $(W,C,S)$ of the length specified below, and let $\chi$ be supplied input origin-marking data. Under each of the following respective input conditions, the corresponding partial generator is defined and has the stated behavior.
+\begin{enumerate}
+\item If $S\in\E_h$, all nodes of $S$ are protected by $\chi$ for this call, and $|K|=2^h-1$, then $A_h$ inserts exactly these $2^h-1$ keys. Its operation endpoint is $C[U]$ for some $U\in\U_h$, with the same black root key as the input when $h>0$; when $h=0$, both $S$ and $U$ are $\NIL$. For $h>0$, if $S=\B{v}{X_1}{X_2}$, the output subtree is literally
+\begin{equation}\label{eq:a-layout}
+U=\B{v}{X_1}{\R{r}{X_2}{V}},\qquad V\in\U_{h-1},
+\end{equation}
+where $r$ and all nodes of $V$ are newly inserted.
+\item If $S\in\U_h$, $E=\operatorname{core}(S)$ is its identified core value, $\chi$ protects the occurrences recorded in $E$ and designates the other input nodes temporary, and $|K|=2^h$, then $B_h$ inserts exactly these $2^h$ further keys. All but the last insertion finish without changing $C$. For some $z\in\mathbb Q$ and $U'\in\U_h$, the last complete insertion has a trace containing an interface state with external context $C$, focus at the local root, and literal focus subtree
+\begin{equation}\label{eq:b-layout}
+\R{z}{E}{U'},\qquad U'\in\U_h.
+\end{equation}
+All nodes of $U'$ and $z$ are temporary, including the previously present auxiliary nodes of $S$ as well as nodes inserted from $K$. This state occurs in a complete CLRS insertion execution; fixup then continues normally in the external context. If the external parent is black, the displayed focus subtree is also the local subtree at the operation endpoint. If the hole is the global root, final root blackening instead yields $\B{z}{E}{U'}$.
+\end{enumerate}
+Both constructions preserve search ordering and exactly use the supplied keys once. At the B interface state, the left child is the recorded tree value $E$ literally, not just a tree of the same shape.
+\end{lemma}
+\begin{proof}
+We prove both statements by induction on $h$, including the claimed interface-state behavior. For $h=0$, $A_0$ does nothing. The single insertion $B_0$ places a red leaf at the empty hole. Immediately after placement the new focus is this leaf; fixup next inspects its parent, or blackens it if it is the global root. This is precisely \cref{eq:b-layout} with empty children.
+
+For $A_h$, $h>0$, begin with $\B{v}{X_1}{X_2}$ and apply $A_{h-1}$ to $X_2$, followed by $B_{h-1}$ there. Split the supply into a lower part of size $2^{h-1}-1$ for A and an upper part of size $2^{h-1}$ for B. The upper part is still fresh after the first call and exceeds all keys then present in the right subtree. By induction, the B interface subtree is $\R{r}{X_2}{V}$ and its external parent $v$ is black. Fixup stops there. The output is \cref{eq:a-layout}; nothing outside the right subtree has changed. The number of insertions is
+\[
+(2^{h-1}-1)+2^{h-1}=2^h-1.
+\]
+
+For $B_h$, let $h>0$ and write its input as in \cref{def:core}. The two recursive phases have different roles. The first uses a line case to keep a black local root while making the original core root $v$ red. That node becomes the red uncle needed by the second phase, whose uncle-red case restores $v$ to black and exports the desired red focus.
+
+Apply $B_{h-1}$ to $V$ using the lower half of the new supply. At its last interface state the subtree $V$ becomes $\R{w}{X_3}{V'}$, where $X_3=\operatorname{core}(V)\in\E_{h-1}$ and $V'\in\U_{h-1}$ is all-temporary. The two consecutive right children $r,w$ are red, and their uncle $X_1$ has a black root, possibly $\NIL$. The line case blackens $r$, reddens $v$, and left-rotates at $v$. It produces
+\begin{equation}\label{eq:b-first}
+\B{r}{\R{v}{X_1}{X_2}}{\R{w}{X_3}{V'}}.
+\end{equation}
+The fixup action terminates this insertion, leaving the black root $r$. It does not inspect or change the external parent of this black local subtree.
+
+Now apply $B_{h-1}$ to the rightmost subtree $V'$ using the upper half. These keys exceed all keys used in the first phase, so the recursive search and supply conditions hold. Its interface state has focus subtree $\R{w'}{X_4}{V''}$, where $X_4=\operatorname{core}(V')\in\E_{h-1}$ and $V''\in\U_{h-1}$. The resulting conflict between $w'$ and $w$ has the red uncle $v$. The uncle-red case makes $v,w$ black and $r$ red, with new fixup focus $r$. The literal subtree is now
+\begin{equation}\label{eq:b-second}
+\R{r}{\B{v}{X_1}{X_2}}{\B{w}{X_3}{\R{w'}{X_4}{V''}}}.
+\end{equation}
+The left child is exactly the original core value $E$. The right child belongs to $\U_h$ and is all-temporary. This is the promised interface state, reached inside the final insertion rather than asserted as its unconditional endpoint. Further fixup is the usual CLRS continuation: it stops at a black external parent, uses the applicable external case at a red parent, or blackens the root when there is no parent. In particular a legal complete execution exists, and its interface occurrence has \cref{eq:b-second}. The two phases use $2^{h-1}+2^{h-1}=2^h$ insertions.
+
+The identified subtrees $X_1,X_2$ are never changed internally: the first rotation places them as the children of the original node $v$, and the second phase merely recolors $v$. The same induction tracks $X_3,X_4$. All new keys satisfy the initial and nested intervals; rotations preserve inorder order. The supplied lower and upper parts are disjoint and cover the supply. These observations establish every identity, ordering, and count assertion in the induction.
+\end{proof}
+\input{ab-figure}
+\input{examples-ab-insertions}
+\input{reading-ab-programs}
+
+
+\FloatBarrier
+\subsection{Deleting the auxiliary region}
+The descending cleanup calculation in \cref{sec:model} did not depend on a special shape for the right region. The next lemma states the resulting interface for a literal all-black core and an arbitrary locally valid right subtree of matching black-height. \Cref{fig:cleanup-structures} depicts the existing height-two case, separating internal repair states from the completed deletion endpoints used in this lemma.
+
+\begin{lemma}[Auxiliary deletion]\label{lem:deleteaux}
+Fix $h\in\mathbb N$ and a globally legal tree $W=C[\R{z}{E}{V}]$, where $z\in\mathbb Q$, $E\in\E_h$ is a specified tree value, $V$ is locally valid with black-height $h$, and $z$ and every node of $V$ are designated temporary. Delete the keys of $V$ in strictly decreasing order and then delete $z$. The result is exactly $C[E]$, where $C$ is this fixed original external context. There are exactly $|V|+1$ deletions. Fixup states carrying a genuine extra-black deficit stay within the original subtree boundary, and all actual structural and color changes leave the external context unchanged. A CLRS implementation may assign the fixup variable to the global root to exit the loop and perform final root blackening; at the already black external root, this changes no tree field.
+\end{lemma}
+\begin{proof}
+The red node $z$ cannot be the global root and has a black external parent. Its children have black roots. Search ordering gives $\keys(E)<z<\keys(V)$. Each successive key deleted from the remaining temporary right region is its maximum, so it has no right child. Removal never replaces an original core key by a successor key. Internal rotations preserve the remaining key set.
+
+If $h=0$, $E=\NIL$. A locally valid tree of black-height zero is empty or a red leaf. Since $V$ must have a black root under red $z$, it is empty. Deleting the red leaf $z$ needs no fixup and proves the assertion.
+
+For the residual induction, define the following notation for any $k\in\mathbb N$ with $k\ge1$, any key $z\in\mathbb Q$, and any core tree value $E\in\E_k$. Its unique decomposition is $E=\B{c}{L}{R}$ with $L,R\in\E_{k-1}$. For a locally valid tree $V$ with $\bh(V)=k-1$, set
+\begin{equation}\label{eq:f}
+\mathcal F_k(z;E,V):=\B{z}{\R{c}{L}{R}}{V},\qquad
+E=\B{c}{L}{R},\quad L,R\in\E_{k-1}.
+\end{equation}
+Thus the separator key $z$, the recorded core value $E$, and the remaining temporary tree $V$ are all parameters of $\mathcal F_k$. A residual located configuration additionally supplies origin-marking data $\chi$ and a context $C_F$; put $W_F:=C_F[\mathcal F_k(z;E,V)]$. We require $W_F$ to be globally legal, the external parent at the hole of $C_F$ to be black, and $\keys(E)<z<\keys(V)$. The marking protects the recorded occurrences of the nodes of $E$ and designates $z$ and every node of $V$ temporary. Inside the displayed configuration the root of the recorded black tree $E$ is red; the parameter $E$ retains its original black color. The data $W_F,C_F,\chi$ are rebound for each recursive use, and may be suppressed in the notation for the tree value.
+
+Let $h\ge1$, and write the original core as $E=\B{c}{E_L}{E_R}$ with $E_L,E_R\in\E_{h-1}$. A deletion crossing event here is at parent key $z$ and its right-child side: the fixup focus is the right child of $z$, is black (possibly $\NIL$), carries one extra black unit, and is about to use $z$ as parent in a sibling case. Merely blackening a red replacement at that position is not a deletion crossing event. Consider deletions of right-region maxima until the first such event. Before it, locality preserves the literal $z,E$ and the external context. After each complete deletion that has not had this deletion crossing event, legality forces the remaining right subtree still to have black-height $h$. A deletion crossing event must occur: otherwise the finite region would be emptied while still required to have positive black-height. Standard deletion fixup supplies a valid deficit state at the event, with ordinary right-subtree black-height $h-1$ and one additional black unit.
+
+At this first event, the sibling $c$ is black and its two children have black roots. The two-black-children case reddens $c$ and moves the deficit to $z$. Since $z$ is red, fixup blackens it and stops. No rotation occurs. Let $V_1$ be the remaining right subtree at this operation endpoint. The completed local configuration is
+\begin{equation}\label{eq:f-first}
+\mathcal F_h(z;E,V_1)=\B{z}{\R{c}{E_L}{E_R}}{V_1},\qquad \bh(V_1)=h-1.
+\end{equation}
+The first deletion crossing event has absorbed the deficit at $z$, but has temporarily made the core root $c$ red. Thus the remaining task is not merely to empty the right region: it must also restore $c$ to its original black position. The remaining-problem notation \cref{eq:f} records exactly these data.
+The retained core nodes are the literal ones specified by its parameter $E$; $z$ and $V$ are temporary. The induction below ranges over configurations $\mathcal F_k(z;E,V)$ with this literal layout actually located in the current globally legal tree, with a black external parent. The subtree $V$ is locally valid with black-height $k-1$ and may have a red root. These conditions hold initially and at every recursive stage. The intended reduction restores the root $c$ of $E=\B{c}{L}{R}$ to black, leaves $L$ unchanged, and then leaves the same F problem inside $R$ with parameter $k-1$. The restored black node $c$ will be the black external parent for that smaller problem.
+
+We show by induction on $k\ge1$ that each such $\mathcal F_k(z;E,V)$ restores its specified core value $E$, writing $E=\B{c}{L}{R}$ as in \cref{eq:f}. For $k\ge2$, continue deleting right-region maxima. Until a deficit reaches the right child of $z$, the displayed left subtree is unchanged and the right black-height stays $k-1>0$. The same finiteness argument forces this next deletion crossing event. Its sibling $c$ is now red. The red-sibling case blackens $c$, reddens $z$, and right-rotates at $z$, giving the transient layout
+\[
+\B{c}{L}{\R{z}{R}{x}},
+\]
+where $x$ carries the deficit. The new sibling of $x$ is the root $d$ of the literal tree $R\in\E_{k-1}$. Since $k\ge2$, this is a nonempty black node with black-rooted children. The two-black-children case reddens $d$, moves the deficit to the now-red $z$, and blackens $z$ to stop. Let $V'$ be the remaining right region after this fixup. The completed tree is
+\begin{equation}\label{eq:f-recurse}
+\B{c}{L}{\mathcal F_{k-1}(z;R,V')},\qquad \bh(V')=k-2,
+\end{equation}
+where the smaller F configuration uses the same separator $z$ and has core parameter $R$, the original right child of $E$. Thus $c$ is restored as a black original ancestor, its left subtree is untouched, and the remaining problem is inside its right child. The induction hypothesis restores that child literally, yielding the original tree $E=\B{c}{L}{R}$. No fixup step carrying a genuine deficit uses the parent of the current F root; in particular no structural or color change affects the already restored ancestor $c$.
+
+At $k=1$, $L=R=\NIL$ and the right region has black-height zero, so it is empty or a red leaf. If nonempty, delete that red leaf without fixup. The remainder is $\B{z}{\R{c}{\NIL}{\NIL}}{\NIL}$. Delete $z$, which has the single red left child $c$. CLRS replaces $z$ by $c$ and blackens $c$, producing the original $E=\B{c}{\NIL}{\NIL}\in\E_1$ exactly. This also completes the F induction and, through \cref{eq:f-first}, the initial cleanup.
+
+All deletions prior to a deletion crossing event remove exactly one temporary key and preserve the others; each crossing transition moves only the displayed nodes. At each recursive transition, the remaining temporary keys still exceed every key of the smaller original core. Thus the next decreasing key is still a maximum of the temporary region and never an original core key. After all original keys of $V$ have been removed, $z$ is the last remaining temporary node. This verifies the stated order, cleanup, and exact $|V|+1$ count, as well as the original-context endpoint.
+\end{proof}
+
+\subsection{Recoloring by complete standard updates}
+Combining \cref{lem:ab,lem:deleteaux} implements the local color transformation identified in \cref{sec:model}. The statement records both the black-external-parent endpoint and the global-root endpoint.
+
+\begin{lemma}[Recolor]\label{lem:recolor}
+Fix $h\in\mathbb N$, keys $q,a,b\in\mathbb Q$, and four literal tree values $X_1,X_2,X_3,X_4\in\E_h$. Suppose a globally legal tree has the fixed decomposition $W=C[S]$, where
+\begin{equation}\label{eq:recolor-input}
+S=\B{q}{\R{a}{X_1}{X_2}}{\R{b}{X_3}{X_4}},
+\end{equation}
+and suppose that $q$ has a black external parent, or is the global root. There is a sequence of complete CLRS updates, local to $C$ at its endpoint, whose resulting subtree is
+\begin{equation}\label{eq:recolor-output}
+\R{q}{\B{a}{X_1}{X_2}}{\B{b}{X_3}{X_4}}
+\end{equation}
+under a black external parent, and the same tree with $q$ black when $q$ is the global root. It inserts and then deletes exactly
+\begin{equation}\label{eq:batch}
+m_h=2^{h+1}-1
+\end{equation}
+temporary nodes. All inserted keys are fresh in $W$, all of them are deleted, and the endpoint retains precisely the original keys and child relations.
+\end{lemma}
+\begin{proof}
+Choose $m_h$ keys to the right of $X_4$ inside its context interval, using \cref{lem:supply}. Partition them into a lower part of size $2^h-1$ and an upper part of size $2^h$. Execute $A_h$ on $X_4$, then $B_h$ on the resulting member of $\U_h$. At the interface state of the last insertion, \cref{lem:ab} gives $\R{z}{X_4}{U'}$ at that position, with $U'\in\U_h$ all-temporary. Its red external parent is $b$ and its red uncle is $a$. The ordinary uncle-red case makes $a,b$ black and $q$ red. At a black external parent of $q$, fixup stops; at the global root, final root blackening makes $q$ black. Define $c_q=\mathrm R$ when $C$ has a black external parent at its hole, and $c_q=\mathrm B$ when its hole is the global root. The completed insertion phase ends literally at
+\begin{equation}\label{eq:recolor-expanded}
+C[\mathsf N_{c_q}(q;\B{a}{X_1}{X_2},\B{b}{X_3}{\R{z}{X_4}{U'}})].
+\end{equation}
+The node $b$ is black, so \cref{lem:deleteaux} applies to its red right child. Delete the keys of $U'$ in decreasing order, then delete $z$. The result is the stated tree with the original $X_4$ restored literally; $q,a,b$ and the other three subtrees are unchanged throughout this cleanup. By \cref{lem:eu}, $|U'|+1=2^{h+1}-1$. This equals the number of insertions, $(2^h-1)+2^h$. All new nodes belong to this batch and all are removed.
+
+The nonroot recoloring preserves local black-height: both its input and output have height $h+1$. Its new root is red with a black parent. At the global root the output height is $h+2$, which is allowed because there is no external height-matching requirement. These facts also directly verify endpoint legality in both root-location cases.
+\end{proof}
+
+The root and nonroot variants differ mathematically; one cannot obtain the root variant by leaving a red global root. \Cref{lem:recolor} encodes the CLRS final root-blackening step. We use the name Recolor for this entire insert--delete program, never for an additional allowed primitive.
+\input{construction-figures}
